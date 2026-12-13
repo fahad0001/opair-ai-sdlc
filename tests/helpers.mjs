@@ -8,7 +8,9 @@ import { openProject } from '../package/.framework/lib/project.mjs';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const FRAMEWORK = path.resolve(HERE, '../package/.framework');
 export const CLI = path.join(FRAMEWORK, 'fw.mjs');
-const base = fs.mkdtempSync(path.join(os.tmpdir(), 'fw-test-'));
+// The real path: on macOS the temporary folder is reached through a symlink
+// (/var is /private/var), and child processes report the resolved form.
+const base = fs.realpathSync.native(fs.mkdtempSync(path.join(os.tmpdir(), 'fw-test-')));
 process.env.FW_PREFS_HOME = path.join(base, 'user-prefs');
 process.env.FW_KEY_HOME = path.join(base, 'keys');
 process.env.FW_ORG_POLICY = path.join(base, 'no-org-policy.yaml');

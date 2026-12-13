@@ -91,7 +91,7 @@ test('central spec repo: one installation, a project per folder, selection by fo
   const link = cli(backend, ['link', '../specs', '--project', 'pay', '--component', 'backend', '--json']).json();
   assert.equal(link.project, 'PAY');
   assert.equal(JSON.parse(fs.readFileSync(path.join(backend, '.fw', 'repo.json'), 'utf8')).specRepo, '../specs');
-  assert.equal(git(backend, ['config', 'core.hooksPath']).stdout.trim(), path.join(specs, '.githooks'));
+  assert.equal(fs.realpathSync(git(backend, ['config', 'core.hooksPath']).stdout.trim()), fs.realpathSync(path.join(specs, '.githooks')));
   assert.equal(key(backend), 'PAY');
 
   // Hooks at the repository root find the project from the files and remember it.

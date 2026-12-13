@@ -18,6 +18,18 @@ import { findIds } from './ids.mjs';
 import { loadPolicyLayers, composePolicy } from './policy.mjs';
 
 export const PACKAGE_DIR = path.resolve(FRAMEWORK_DIR, '..');
+// Two paths name the same folder (macOS /var is /private/var, Windows letter case).
+const samePath = (a, b) => {
+  const real = (p) => {
+    try {
+      return fs.realpathSync.native(path.resolve(p));
+    } catch {
+      return path.resolve(p);
+    }
+  };
+  const [x, y] = [real(a), real(b)];
+  return process.platform === 'win32' ? x.toLowerCase() === y.toLowerCase() : x === y;
+};
 export const HARNESSES = ['copilot', 'claude', 'opencode', 'codex', 'cursor', 'gemini'];
 const ENGINE = 'node .framework/fw.mjs';
 
@@ -425,7 +437,7 @@ export function install(target = '.', flags = {}) {
   for (const h of list) if (!HARNESSES.includes(h)) throw new FwError('E_INPUT', `unknown harness "${h}"; use ${HARNESSES.join(', ')}`);
   // Run from the hub's own engine, install regenerates: agents, prompts and hooks
   // from this hub's settings, overlays and the lock. Managed files stay as they are.
-  const self = path.resolve(root) === path.resolve(PACKAGE_DIR);
+  const self = samePath(root, PACKAGE_DIR);
   if (self && !isHub(root)) throw new FwError('E_INPUT', 'that is the framework package itself; install into a spec repo (hub) folder');
   const files = {};
   const previous = self ? readLock(root) : null;
@@ -534,9 +546,10 @@ export function upgrade(cwd, flags = {}) {
   if (!exists(path.join(pkg, '.framework', 'fw.mjs'))) throw new FwError('E_INPUT', `${flags.from} is not a framework release (no package/.framework/fw.mjs)`);
   // The new release's own engine performs the upgrade, so its templates generate
   // the agents, prompts and hooks.
-  if (path.resolve(PACKAGE_DIR) !== path.resolve(pkg)) {
+  // FW_UPGRADE_HANDOVER stops a second hand-over whatever the paths look like.
+  if (!samePath(PACKAGE_DIR, pkg) && !process.env.FW_UPGRADE_HANDOVER) {
     const args = [path.join(pkg, '.framework', 'fw.mjs'), 'upgrade', '--from', fromRoot, '--json', ...(flags.dryRun ? ['--dry-run'] : [])];
-    const r = spawnSync(process.execPath, args, { cwd: root, encoding: 'utf8' });
+    const r = spawnSync(process.execPath, args, { cwd: root, encoding: 'utf8', env: { ...process.env, FW_UPGRADE_HANDOVER: '1' } });
     if (r.status !== 0) throw new FwError('E_UPGRADE', `the new engine refused the upgrade: ${(r.stderr || r.stdout).trim().slice(0, 600)}`);
     return JSON.parse(r.stdout);
   }
