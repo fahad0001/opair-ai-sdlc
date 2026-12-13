@@ -135,10 +135,16 @@ test('dashboard serves the v4 views live and exports a snapshot', async () => {
     assert.equal(made.code, 0, `propose while the dashboard runs: ${made.err || made.out}`);
     // Lock files and the memory file can arrive as separate change events (they
     // do on Windows), so read until the memory change or the time runs out.
+    // One read at a time: a read abandoned after a timeout would swallow the
+    // chunk it later receives.
     const t0 = Date.now();
+    let next = rd.read();
     while (Date.now() - t0 < 15000 && !live.test(got)) {
-      const r = await Promise.race([rd.read(), new Promise((res) => setTimeout(() => res({}), 1000))]);
+      const r = await Promise.race([next, new Promise((res) => setTimeout(() => res(null), 1000))]);
+      if (!r) continue;
       if (r.value) got += new TextDecoder().decode(r.value);
+      if (r.done) break;
+      next = rd.read();
     }
   } finally {
     rd.cancel().catch(() => {});

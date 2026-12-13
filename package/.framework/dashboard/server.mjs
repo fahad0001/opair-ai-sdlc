@@ -83,7 +83,9 @@ export async function serveDashboard({ cwd = process.cwd(), port, host, open = f
   let watcher = null;
   try {
     watcher = fs.watch(p.root, { recursive: true }, (_e, f) => {
-      if (!f) return;
+      // No file name: the system dropped events (Windows does when its buffer
+      // overflows), so compare everything now instead of waiting for the poll.
+      if (!f) return void setTimeout(rescan, 50);
       const a = classify(String(f));
       if (a && !/\.tmp$/.test(String(f))) mark(a);
     });
@@ -101,11 +103,14 @@ export async function serveDashboard({ cwd = process.cwd(), port, host, open = f
     return sig;
   };
   let last = snapshot();
-  const poll = setInterval(() => {
-    if (!clients.size) return;
+  function rescan() {
+    if (closed) return;
     const now = snapshot();
     for (const k of Object.keys(now)) if (now[k] !== last[k]) mark(k);
     last = now;
+  }
+  const poll = setInterval(() => {
+    if (clients.size) rescan();
   }, watcher ? 5000 : 1000);
   const heartbeat = setInterval(() => broadcast({ type: 'ping', at: new Date().toISOString() }), 20000);
 
