@@ -237,7 +237,7 @@ export class Store {
       }
       if (!j && ageMs < 30000) continue; // journal not written yet
       if (!j || j.state === 'prepared') {
-        fs.rmSync(dir, { recursive: true, force: true });
+        fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5 });
         if (j) this.ledger.append({ type: 'tx.rolled-back', tx: j.id, data: { items: j.ops.map((o) => o.id), reason: 'crash before commit point' } });
         results.push({ tx: d, action: 'rolled-back' });
         continue;
@@ -273,7 +273,7 @@ export class Store {
         for (const op of j.ops) if (applied.includes(op.id)) this.ledger.append({ type: op.kind === 'create' ? 'item.created' : op.kind === 'remove' ? 'item.deleted' : 'item.updated', item: op.id, version: op.newVersion, tx: j.id, data: { via: 'recovery' } });
         results.push({ tx: d, action: 'rolled-forward', applied, conflicts });
       }
-      fs.rmSync(dir, { recursive: true, force: true });
+      fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5 });
     }
     if (results.length) this.index.refresh();
     return results;
@@ -656,7 +656,7 @@ export class Transaction {
         );
       }
       if (plan.length > 1) store.ledger.append({ type: 'tx.committed', tx: this.id, data: { items: plan.map((p) => p.id), reason: this.reason } });
-      fs.rmSync(dir, { recursive: true, force: true });
+      fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5 });
       store.index.refresh();
       this.done = true;
       return {
@@ -672,7 +672,7 @@ export class Transaction {
       } catch {
         /* none */
       }
-      if (state !== 'committing') fs.rmSync(dir, { recursive: true, force: true });
+      if (state !== 'committing') fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5 });
       else {
         // Past the commit point: the change must complete. Roll forward now.
         this.p.activeTx?.delete(this.id);
@@ -699,6 +699,6 @@ export class Transaction {
   abort() {
     if (this.done) return;
     this.done = true;
-    if (this.dir) fs.rmSync(this.dir, { recursive: true, force: true });
+    if (this.dir) fs.rmSync(this.dir, { recursive: true, force: true, maxRetries: 5 });
   }
 }

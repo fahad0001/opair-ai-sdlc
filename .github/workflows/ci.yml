@@ -31,3 +31,8 @@ jobs:
         run: git diff --exit-code
       - run: npm run check
       - run: npm test
+      # Races between processes (locks, renames) show up only now and then,
+      # most often on Windows: run the concurrency tests a few more times.
+      - name: concurrency tests, repeated
+        shell: bash
+        run: for i in 1 2 3 4 5; do node --test --test-force-exit --test-name-pattern=concurrent --test-timeout=600000 tests/store.test.mjs || exit 1; done

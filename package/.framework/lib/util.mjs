@@ -54,9 +54,30 @@ export function ensureDir(p) {
   return p;
 }
 
+// On Windows a file another process is replacing or deleting is briefly
+// unopenable (EPERM while the delete is pending, EBUSY, EACCES). Such errors
+// are retried for a short while; on other systems they are real and thrown.
+const WIN_TRANSIENT = new Set(['EPERM', 'EBUSY', 'EACCES']);
+export function isWinTransient(e) {
+  return process.platform === 'win32' && WIN_TRANSIENT.has(e?.code);
+}
+export function retryWin(fn, attempts = 8) {
+  let delay = 2;
+  for (let i = 0; ; i++) {
+    try {
+      return fn();
+    } catch (e) {
+      if (i >= attempts || !isWinTransient(e)) throw e;
+      const until = Date.now() + delay;
+      while (Date.now() < until) { /* short synchronous backoff */ }
+      delay *= 2;
+    }
+  }
+}
+
 export function readText(p, fallback = undefined) {
   try {
-    return fs.readFileSync(p, 'utf8');
+    return retryWin(() => fs.readFileSync(p, 'utf8'));
   } catch (e) {
     if (fallback !== undefined && e.code === 'ENOENT') return fallback;
     throw e;

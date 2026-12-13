@@ -14,7 +14,7 @@
 // optimistic versioning and the git merge driver (see store.mjs and merge.mjs).
 import fs from 'node:fs';
 import path from 'node:path';
-import { ensureDir, readJson, writeJsonAtomic, nowIso, hostName, processAlive, FwError, sleep, randomToken } from './util.mjs';
+import { ensureDir, readJson, writeJsonAtomic, nowIso, hostName, processAlive, FwError, sleep, randomToken, isWinTransient, retryWin } from './util.mjs';
 
 export class LockManager {
   constructor(dir, { onEvent = () => {}, defaultMinutes = 30, beforeTakeover = null } = {}) {
@@ -35,6 +35,9 @@ export class LockManager {
       return readJson(f);
     } catch (e) {
       if (e.code === 'ENOENT') return null;
+      // Windows: still unreadable after the retries means it is being deleted;
+      // the caller treats it as released and tries again.
+      if (isWinTransient(e)) return null;
       if (e instanceof SyntaxError) {
         let mtime = Date.now();
         try {
@@ -66,12 +69,12 @@ export class LockManager {
       if (!cur) return true;
       const same = cur.corrupt ? held.corrupt : cur.token === held.token;
       if (same && this.isStale(cur)) {
-        fs.rmSync(f, { force: true });
+        retryWin(() => fs.rmSync(f, { force: true }));
         this.onEvent({ type: 'lock.takeover', item: id, data: { previous: held.owner, previousActor: held.actor, expiredAt: held.expiresAt, by: owner.id } });
       }
       return true;
     } finally {
-      fs.rmSync(steal, { force: true });
+      retryWin(() => fs.rmSync(steal, { force: true }));
     }
   }
 
@@ -170,7 +173,7 @@ export class LockManager {
       throw new FwError('E_NOT_OWNER', `${id} is locked by ${held.actor} (${held.owner}), not by ${ownerId}`, { holder: publicLock(held) });
     }
     try {
-      fs.unlinkSync(this.file(id));
+      retryWin(() => fs.unlinkSync(this.file(id)));
     } catch (e) {
       if (e.code !== 'ENOENT') throw e;
     }
@@ -218,11 +221,13 @@ export function createExclusive(file, content) {
       }
       return true;
     } catch (e2) {
-      if (e2.code === 'EEXIST') return false;
+      // On Windows a lock file whose delete is still pending refuses the
+      // create with EPERM: it is still held for this attempt.
+      if (e2.code === 'EEXIST' || isWinTransient(e2)) return false;
       throw e2;
     }
   } finally {
-    fs.rmSync(tmp, { force: true });
+    retryWin(() => fs.rmSync(tmp, { force: true }));
   }
 }
 
