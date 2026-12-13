@@ -1,0 +1,7 @@
+skill: dev-tag-tests
+prompts:
+  - "Link the existing tests to REQ-SHOP-PN6T"
+  - "Tag these tests with requirement IDs"
+  - "Set the automated ids on the test cases"
+  - "Our tests are not traced, fix that"
+  - "Which existing test covers AC2?"

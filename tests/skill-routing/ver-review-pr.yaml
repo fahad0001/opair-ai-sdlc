@@ -1,0 +1,7 @@
+skill: ver-review-pr
+prompts:
+  - "Review this pull request"
+  - "Does the PR implement the requirements it claims?"
+  - "Check the diff against our architecture rules"
+  - "Review the backend change for REQ-SHOP-PN6T"
+  - "What is missing in this PR?"

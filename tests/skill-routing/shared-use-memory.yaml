@@ -1,0 +1,7 @@
+skill: shared-use-memory
+prompts:
+  - "What does REQ-SHOP-PN6T say about error handling?"
+  - "Find the requirement about empty states in the cart page"
+  - "Which tests cover AC2 of the checkout requirement?"
+  - "Give me the context for the requirement I am implementing"
+  - "What would changing ADR-SHOP-4C1D affect?"

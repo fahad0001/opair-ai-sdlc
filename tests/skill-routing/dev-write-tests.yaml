@@ -1,0 +1,7 @@
+skill: dev-write-tests
+prompts:
+  - "Write tests for the untested criteria"
+  - "AC3 has no test, add one"
+  - "Tag a test for ERR1"
+  - "Which criteria still need tests?"
+  - "Write the failing test first for this requirement"

@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fw/node/decision.json",
+  "title": "decision front-matter",
+  "description": "Front-matter of a memory item. Sections and sub-IDs are checked by the document profile; this schema documents the fields.",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "title",
+    "state",
+    "version"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9]{0,11}-(?:[A-Z][A-Z0-9]{0,15}-)?[0-9A-HJKMNP-TV-Z]{4,8}$"
+    },
+    "type": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "state": {
+      "type": "string"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "created": {
+      "type": "string"
+    },
+    "updated": {
+      "type": "string"
+    },
+    "links": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9]{0,11}-(?:[A-Z][A-Z0-9]{0,15}-)?[0-9A-HJKMNP-TV-Z]{4,8}(\\.[A-Za-z]+\\d+)?$"
+        }
+      }
+    },
+    "aliases": {
+      "type": "object"
+    },
+    "scope": {
+      "enum": [
+        "product",
+        "ux",
+        "process",
+        "architecture"
+      ]
+    },
+    "component": {
+      "type": "string"
+    },
+    "deciders": {
+      "type": "array"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+# Example organisation layer. Point FW_ORG_POLICY at a file like this (or put it in
+# ~/.config/fw/policy.yaml on managed machines). Every project of the organisation
+# then starts from these rules, and the keys under `enforce:` can only be tightened
+# by project, team or local layers, never loosened.
+# Check the result in a hub with: fw policy
+policy: 1
+mode: guarded
+extends: guarded
+
+# Never let an agent rewrite shared history or reach the release branch directly.
+shell:
+  deny: ["git push --force*", "git push -f*", "git push * main", "git push * release/*"]
+  ask: ["git push*", "npm publish*", "docker push*"]
+
+# Keys and certificates stay out of agent reach.
+paths:
+  deny: ["**/*.pem", "**/*.p12", "**/id_rsa*"]
+
+# Only approved models end up in generated agent files (leave empty for no limit).
+models:
+  allow: []
+  deny: []
+
+# Overrides stay possible but always carry evidence and expire.
+overrides: { allowed: true, requireEvidence: true, expiresDays: 14 }
+
+# A person accepts; the author of a change is not its approver.
+approvals: { separationOfDuties: true, humansOnly: [G5, feature-signoff] }
+
+# Keep secrets and personal data out of memory files.
+data:
+  blockSecretsInMemory: true
+  redact: ["\\b[A-Z]{2}\\d{2}[A-Z0-9]{11,30}\\b"]   # IBAN-like strings (a regular expression, no slashes)
+
+# Agents run at most at A2 (they may act, a person reviews before merge).
+autonomy: { max: A2 }
+
+# Ways to run agents without an editor. Everything is allowed here; an
+# organisation that allows, say, only Claude Code from scripts and no MCP servers
+# would write: runtime: { mcp: false, allow: ["cli:claude", "sdk:claude"] }
+runtime: { cli: true, sdk: true, mcp: true, deny: [] }
+
+enforce:
+  - overrides.requireEvidence
+  - approvals.separationOfDuties
+  - data.blockSecretsInMemory
+  - autonomy.max

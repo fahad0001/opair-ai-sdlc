@@ -1,0 +1,9 @@
+name: monorepo
+title: Monorepo (components by path)
+trace: { code: ["packages/**", "apps/**", "services/**", "libs/**"], tests: ["**/*.test.*", "**/*.spec.*", "**/test/**", "**/tests/**", "**/e2e/**"] }
+notes: >
+  One repository; components are paths: components.<name>.paths in fw.config.json
+  (e.g. frontend: [apps/web/**]) map files to components for context and role routing.
+  For evidence per slice, list each component in repos with folder "." and its own
+  evidence settings (a Bamboo plan, Jenkins job, pipeline or Sonar project per component).
+  One pipeline for the whole repository gives the same result to every slice.

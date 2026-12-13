@@ -1,0 +1,19 @@
+{
+  "folders": [
+    {
+      "path": ".",
+      "name": "Shop (hub)"
+    },
+    {
+      "path": "../shop-frontend",
+      "name": "frontend"
+    },
+    {
+      "path": "../shop-backend",
+      "name": "backend"
+    }
+  ],
+  "settings": {
+    "chat.useHooks": true
+  }
+}

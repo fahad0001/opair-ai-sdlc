@@ -1,0 +1,52 @@
+# Next step and skill. `fw context <ID> --for <role>` ends with the first rule
+# that matches the item's type, state and condition, so a light model follows a
+# pointer instead of choosing among all skills. The conductor uses the same
+# table, and routes verifier findings back by their cause.
+# Conditions: always, no-criteria, flows-missing, claims-open, design-impact-unset,
+# tests-missing, untested-in-code, build-failed, build-running, quality-failed,
+# mutation-missing, findings-open, gate-ready
+version: 1
+rules:
+  # business analyst
+  - { role: business-analyst, type: feature, state: draft, when: always, next: "complete objective, scope and stakeholders, then fw check feature-ready {id}", skill: ba-kickoff-feature }
+  - { role: business-analyst, type: feature, state: ready, when: always, next: "hand over to the requirements engineer; report status when asked", skill: ba-report-status }
+  - { role: business-analyst, type: feature, state: in-delivery, when: gate-ready, next: "draft the sign-off pack: fw signoff {id}", skill: ba-draft-signoff }
+  # requirements engineer
+  - { role: requirements-engineer, type: requirement, state: draft, when: no-criteria, next: "write acceptance criteria AC1..n in Given/When/Then", skill: re-write-criteria }
+  - { role: requirements-engineer, type: requirement, state: draft, when: claims-open, next: "extract or reject the open prototype claims", skill: re-extract-claims }
+  - { role: requirements-engineer, type: requirement, state: draft, when: flows-missing, next: "add unhappy flows, error cases and edge cases (or 'None: <reason>')", skill: re-write-requirement }
+  - { role: requirements-engineer, type: requirement, state: draft, when: always, next: "run fw check G1 {id} and ask the owner to approve", skill: re-write-requirement }
+  - { role: requirements-engineer, type: requirement, state: specified, when: tests-missing, next: "derive draft test cases for every criterion and error case", skill: re-derive-tests }
+  # architect
+  - { role: architect, type: requirement, state: specified, when: design-impact-unset, next: "decide the design impact; record decisions and design elements", skill: arch-design-requirement }
+  - { role: architect, type: requirement, state: specified, when: tests-missing, next: "refine the test cases so every criterion and error case has one", skill: re-derive-tests }
+  - { role: architect, type: requirement, state: specified, when: always, next: "run fw check G2 {id} and approve as architect", skill: arch-design-requirement }
+  - { role: architect, type: decision, state: proposed, when: always, next: "complete context, options and consequences; fw check decision-ready {id}", skill: arch-write-decision }
+  # developer
+  - { role: developer, type: requirement, state: designed, when: build-failed, next: "fix what the build digest reports (fw evidence show)", skill: dev-fix-from-digest }
+  - { role: developer, type: requirement, state: designed, when: untested-in-code, next: "write tests for {untested}", skill: dev-write-tests }
+  - { role: developer, type: requirement, state: designed, when: build-running, next: "wait for the build: fw evidence wait {commit}", skill: dev-fix-from-digest }
+  - { role: developer, type: requirement, state: designed, when: always, next: "implement the slice, prove red then green, push, then fw check G3 {id}", skill: dev-implement-slice }
+  - { role: developer, type: requirement, state: built, when: findings-open, next: "fix the open findings routed to you", skill: dev-fix-from-digest }
+  # verifier
+  - { role: verifier, type: requirement, state: built, when: mutation-missing, next: "run mutation testing on the changed code", skill: ver-check-mutation }
+  - { role: verifier, type: requirement, state: built, when: always, next: "verify the slice in a fresh context; record findings or the verdict", skill: ver-verify-slice }
+  # ux prototyper
+  - { role: ux-prototyper, type: prototype, state: draft, when: claims-open, next: "declare claims for every screen", skill: ux-declare-claims }
+  - { role: ux-prototyper, type: prototype, state: draft, when: always, next: "build within the design system, fix rule violations, then fw check prototype-ready {id}", skill: ux-build-prototype }
+  # conductor: who acts next
+  - { role: conductor, type: requirement, state: draft, when: always, next: "requirements-engineer: specify {id}", skill: cond-route-next }
+  - { role: conductor, type: requirement, state: specified, when: always, next: "architect: design {id}", skill: cond-route-next }
+  - { role: conductor, type: requirement, state: designed, when: always, next: "developer: build each slice of {id}", skill: cond-route-next }
+  - { role: conductor, type: requirement, state: built, when: always, next: "verifier: verify {id} in a fresh context", skill: cond-route-next }
+  - { role: conductor, type: requirement, state: verified, when: always, next: "the owner accepts {id} (fw approve {id} G5) after the sign-off pack", skill: cond-route-next }
+  - { role: conductor, type: feature, state: draft, when: always, next: "business-analyst: kick off {id}", skill: cond-route-next }
+  - { role: conductor, type: prototype, state: draft, when: always, next: "ux-prototyper: build {id}", skill: cond-route-next }
+# Findings go back to the stage that caused them.
+routeByCause:
+  spec-gap: requirements-engineer
+  design-conflict: architect
+  code-defect: developer
+  test-gap: developer
+  environment: person
+  other: conductor

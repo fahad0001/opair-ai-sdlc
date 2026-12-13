@@ -1,0 +1,24 @@
+name: frs-srs-sdd-sts
+title: FRS, SRS, SDD/SDS, STS
+extends: canonical
+deliverables:
+  - name: FRS
+    title: Functional Requirements Specification
+    sections:
+      - { title: Introduction, text: "Purpose, scope and stakeholders of {{project.name}}." }
+      - { title: Functions, items: { type: feature, fields: [priority, owner], include: [Objective, Scope, Stakeholders] } }
+      - { title: Functional requirements, items: { type: requirement, state: [specified, designed, built, verified, accepted], groupBy: feature, fields: [priority], include: [Statement, Acceptance criteria] } }
+  - name: SRS
+    title: Software Requirements Specification
+    sections:
+      - { title: Specific requirements, items: { type: requirement, groupBy: category, fields: [priority, verification, state], include: [Statement, Rationale, Acceptance criteria, Non-acceptance criteria, Unhappy flows, Error cases, Edge cases, Constraints and non-functional needs] } }
+  - name: SDD
+    title: Software Design Description / Specification
+    sections:
+      - { title: Design decisions, items: { type: decision, state: [accepted], include: [Context, Options, Decision, Consequences] } }
+      - { title: Design elements, items: { type: design, groupBy: viewpoint, include: [Description, Interfaces, Diagrams] } }
+  - name: STS
+    title: Software Test Specification
+    sections:
+      - { title: Test cases, items: { type: test, groupBy: level, fields: [slice, state], include: [Objective, Preconditions, Steps, Expected results] } }
+      - { title: Traceability, matrix: { rows: requirement, cols: test, rel: verifies } }

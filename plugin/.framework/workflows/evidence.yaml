@@ -1,0 +1,9 @@
+version: 1
+flow:
+  - { step: trigger, what: "the pre-push git hook (and the post-tool hook when an agent pushes) starts fw evidence watch <commit> --repo <name> detached" }
+  - { step: wait, what: "poll the status source (evidence.status: bitbucket-server, github, gitlab) with back-off from 30 s to 2 min, until no build is in progress or after an hour" }
+  - { step: fetch, what: "every evidence source (evidence.sources: bamboo, jenkins, github, gitlab, azure-devops, sonarqube, or your own) reads builds, failed tests, the log around the first error, the quality gate, coverage and new issues, matched to the pushed commit" }
+  - { step: digest, what: ".fw-cache/evidence/<repo>/<commit>.json, a digest of at most 2 KB beside it, ledger evidence per requirement and slice (failed tests mapped through trace tags)" }
+  - { step: deliver, what: "post-tool hook at the agent's next tool call; session-start hook for new sessions; stop hook refuses while the build runs (fw evidence wait); dashboard; optional desktop notification" }
+gates: { G3: [build, static, red-green], G4: [tests, quality-gate, mutation, e2e-smoke] }
+tokens: "read-only, in the hub's gitignored .env, read only by fw; agents never call the APIs"

@@ -1,0 +1,7 @@
+skill: cond-orchestrate-team
+prompts:
+  - "Split this feature across several agents"
+  - "Run the frontend and backend slices in parallel"
+  - "Which formation fits this task?"
+  - "Coordinate builders without collisions"
+  - "Set up a squad for the checkout feature"

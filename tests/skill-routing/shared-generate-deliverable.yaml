@@ -1,0 +1,7 @@
+skill: shared-generate-deliverable
+prompts:
+  - "Generate the software requirements specification"
+  - "Produce the test specification as HTML"
+  - "I need the requirements specification document for review"
+  - "Create the decision log"
+  - "Export the design specification as of the last baseline"

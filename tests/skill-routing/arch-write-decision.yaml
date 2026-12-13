@@ -1,0 +1,7 @@
+skill: arch-write-decision
+prompts:
+  - "Record why we cache contexts for five minutes"
+  - "Write an ADR for choosing the charting library"
+  - "Document the decision on API pagination"
+  - "This decision replaces ADR-SHOP-4C1D"
+  - "Capture the UX decision for empty states"

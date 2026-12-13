@@ -1,0 +1,7 @@
+skill: shared-connect-tool
+prompts:
+  - "Connect our CI so build results come back"
+  - "Set up the tracker connector"
+  - "Configure the quality gate source"
+  - "Add our document system as a publish target"
+  - "Write a connector for our internal tool"

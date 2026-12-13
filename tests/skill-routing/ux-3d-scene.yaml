@@ -1,0 +1,7 @@
+skill: ux-3d-scene
+prompts:
+  - "Build a 3D view of the machine layout"
+  - "Add a react-three-fiber scene"
+  - "Make the 3D model accessible"
+  - "The 3D scene is slow, budget it"
+  - "Show the product in 3D on the landing page"

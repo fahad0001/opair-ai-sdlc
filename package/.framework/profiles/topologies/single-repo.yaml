@@ -1,0 +1,6 @@
+name: single-repo
+title: Single repo (hub and code together)
+trace: { code: ["src/**", "lib/**", "app/**"], tests: ["**/*.test.*", "**/*.spec.*", "**/test/**", "**/tests/**", "**/__tests__/**"] }
+notes: >
+  project/, memory/ and the managed framework files sit in the code repo itself.
+  Good for one product in one repository.

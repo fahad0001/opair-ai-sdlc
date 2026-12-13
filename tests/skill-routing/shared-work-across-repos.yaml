@@ -1,0 +1,7 @@
+skill: shared-work-across-repos
+prompts:
+  - "Where do I commit this change, hub or frontend repo?"
+  - "Link this new code repo to the project"
+  - "How do tests in the backend repo connect to requirements?"
+  - "This requirement needs work in two repos, how do slices work?"
+  - "We have a central spec repo for several projects"

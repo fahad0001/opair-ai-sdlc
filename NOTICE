@@ -1,0 +1,26 @@
+AI SDLC Framework (@opair/ai-sdlc, https://github.com/fahad0001/opair-ai-sdlc)
+Copyright (c) 2026 Hafiz Fahad Siddique
+
+This product is licensed under the MIT License (see LICENSE).
+
+Bundled third-party software
+----------------------------
+- yaml 2.9.1, (c) Eemeli Aro, ISC licence
+  package/.framework/lib/vendor/yaml.mjs, licence in package/.framework/lib/vendor/yaml.LICENSE
+- Cytoscape.js 3.35.1, (c) The Cytoscape Consortium, MIT licence
+  package/.framework/dashboard/ui/vendor/cytoscape.min.js, licence in cytoscape.LICENSE beside it
+
+Acknowledgements
+----------------
+No code or text from the following was copied into this product. Their public ideas
+informed parts of its design, and we thank their authors:
+
+- Design kit (package/.framework/design): the open-source projects
+  ui-ux-pro-max-skill, awesome-design-md, impeccable, hallmark and open-design, on design
+  systems, DESIGN.md files and design rules for AI-built interfaces; Motion (motion.dev),
+  on motion; and React Three Fiber (pmndrs), on 3D on the web.
+- Autonomy (receipts, contracts, formations, harness-first design): the public posts
+  "Make It Prove It" (@kazuraixbt), "Agent Team With Grok" (@silentguyy66) and
+  "Harness Engineering" (@0xPontiuz) on X.
+- Preferences: the "taste" concept of Command Code, a coding agent that learns how a
+  developer likes code written.

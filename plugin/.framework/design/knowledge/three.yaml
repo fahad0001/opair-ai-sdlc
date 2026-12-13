@@ -1,0 +1,23 @@
+# 3D on the web: when to use it and how to keep it fast and accessible.
+when:
+  use: [product configurators, spatial data, games, hero moments where depth explains the product]
+  avoid: [decoration without meaning, primary navigation, essential text, low-end-device audiences without fallback]
+react-three-fiber:
+  pairing: "@react-three/fiber v9 pairs with React 19; v8 with React 18. Install three and @types/three alongside."
+  rules:
+    - "Never call setState inside useFrame; mutate refs (ref.current.rotation.y += delta)."
+    - "Reuse vectors, colours and materials; allocate outside the render loop."
+    - "Static scenes: <Canvas frameloop=\"demand\"> and call invalidate() when something changes."
+    - "Repeated meshes: instancing (InstancedMesh or drei <Instances>)."
+    - "Clamp device pixel ratio: <Canvas dpr={[1, 2]}>; consider drei <AdaptiveDpr> and <PerformanceMonitor>."
+    - "Load assets with Suspense + useGLTF/useTexture; preload; compress (Draco/meshopt geometry, KTX2 textures)."
+    - "R3F disposes objects on unmount; pass dispose={null} only for shared resources you manage yourself."
+    - "Post-processing is expensive: budget it, and disable it on low-power devices."
+    - "Use drei helpers instead of hand-rolling: OrbitControls, Environment, ContactShadows, Bounds, Html, Text."
+    - "Physics with @react-three/rapier; state with zustand outside React re-renders."
+  budget: { mobile: { drawCalls: 100, triangles: 150000, textureMB: 32 }, desktop: { drawCalls: 300, triangles: 1000000, textureMB: 128 } }
+accessibility:
+  - "Give the canvas a role and label, and provide the same information as text nearby."
+  - "Offer keyboard controls or buttons for camera and selection; do not trap focus in the canvas."
+  - "Under prefers-reduced-motion: stop auto-rotation and camera tweens; show a still frame."
+  - "Feature-detect WebGL; render a static image or 2D fallback when unavailable."

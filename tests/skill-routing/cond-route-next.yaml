@@ -1,0 +1,7 @@
+skill: cond-route-next
+prompts:
+  - "Who should work on REQ-SHOP-PN6T next?"
+  - "The verifier found a spec gap, where does it go?"
+  - "Plan the next steps for the checkout feature"
+  - "This gate failed twice, what now?"
+  - "What is waiting for whom across the project?"

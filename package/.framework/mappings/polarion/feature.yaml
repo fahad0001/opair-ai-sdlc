@@ -1,0 +1,11 @@
+# Default mapping: features → Polarion work items. Work item types, fields and
+# enumerations differ per Polarion project: override any of them per field in
+# project/mappings/polarion/feature.yaml.
+target: polarion.feature
+workItemType: feature
+fields:
+  title: "feature.title"
+  description: "render(feature-description.md)"
+  priority: "map(feature.priority, {P0: highest, P1: high, P2: medium, P3: low})"
+links: []
+required: [title, description]

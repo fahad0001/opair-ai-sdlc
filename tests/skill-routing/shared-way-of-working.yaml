@@ -1,0 +1,7 @@
+skill: shared-way-of-working
+prompts:
+  - "We write FRS, SRS, SDD and STS documents, set that up"
+  - "Switch the team from kanban to scrum"
+  - "We are three teams sharing one product now"
+  - "Add our own document type for safety analyses"
+  - "Move from one repo to a spec repo with code repos"

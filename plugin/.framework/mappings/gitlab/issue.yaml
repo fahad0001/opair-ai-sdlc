@@ -1,0 +1,6 @@
+target: gitlab.issue
+fields:
+  title: "render(story-summary.md)"
+  description: "render(requirement-description.md)"
+  labels: "requirement.priority"
+required: [title, description]

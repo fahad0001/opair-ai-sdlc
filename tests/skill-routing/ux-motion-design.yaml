@@ -1,0 +1,7 @@
+skill: ux-motion-design
+prompts:
+  - "Add a transition when the panel opens"
+  - "Review the animations for reduced motion"
+  - "Make the chart animate in"
+  - "Which easing should this use?"
+  - "The motion feels janky, fix it"

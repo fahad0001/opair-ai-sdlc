@@ -1,0 +1,14 @@
+{
+  "name": "opair",
+  "owner": {
+    "name": "Hafiz Fahad Siddique"
+  },
+  "plugins": [
+    {
+      "name": "ai-sdlc",
+      "source": "./plugin",
+      "description": "AI SDLC Framework v4: agents, skills, hooks, gates and one shared project memory for spec-driven delivery with AI coding agents. Any document set, methodology, team shape and repository topology; tools and guardrails are pluggable.",
+      "version": "4.0.0"
+    }
+  ]
+}

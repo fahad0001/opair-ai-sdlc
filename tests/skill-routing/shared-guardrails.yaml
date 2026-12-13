@@ -1,0 +1,7 @@
+skill: shared-guardrails
+prompts:
+  - "Why was my command refused?"
+  - "What am I allowed to change as developer?"
+  - "Add a rule that forbids force pushes"
+  - "Explain the policy for publishing"
+  - "Our organisation requires approvals for releases, set that up"

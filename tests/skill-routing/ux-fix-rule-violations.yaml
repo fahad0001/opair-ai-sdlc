@@ -1,0 +1,7 @@
+skill: ux-fix-rule-violations
+prompts:
+  - "Fix the lint errors in the prototype"
+  - "Why does the design check complain?"
+  - "Clean up the rule violations for the designer"
+  - "The prototype fails the build, fix it"
+  - "Explain these violations simply"

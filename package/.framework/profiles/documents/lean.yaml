@@ -1,0 +1,17 @@
+name: lean
+title: Lean product (PRD, decision log, test plan)
+extends: canonical
+deliverables:
+  - name: PRD
+    title: Product requirements
+    sections:
+      - { title: Features, items: { type: feature, fields: [priority, state], include: [Objective, Scope, Success measures] } }
+      - { title: Requirements, items: { type: requirement, groupBy: feature, fields: [priority, state], include: [Statement, Acceptance criteria] } }
+  - name: decision-log
+    title: Decision log
+    sections:
+      - { title: Decisions, items: { type: decision, fields: [scope, state], include: [Context, Decision, Consequences] } }
+  - name: test-plan
+    title: Test plan
+    sections:
+      - { title: Tests, items: { type: test, groupBy: level, fields: [slice, state], include: [Objective, Expected results] } }

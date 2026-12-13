@@ -1,0 +1,19 @@
+# Open-licensed type pairings. role: display/text/ui/mono. Use at most two families plus mono.
+- { id: serif-editorial, display: Fraunces, text: Source Serif 4, ui: Public Sans, mood: literate, uses: [editorial, blog, nonprofit] }
+- { id: plex-system, display: IBM Plex Sans, text: IBM Plex Sans, mono: IBM Plex Mono, mood: engineered, uses: [dashboard, dev-tool, data] }
+- { id: grotesk-mono, display: Space Grotesk, text: Inter Tight, mono: JetBrains Mono, mood: technical-bold, uses: [ai-product, dev-tool, agency] }
+- { id: hyperlegible, display: Atkinson Hyperlegible, text: Atkinson Hyperlegible, mood: accessible, uses: [government, healthcare, education] }
+- { id: humanist-warm, display: Instrument Serif, text: Work Sans, mood: crafted, uses: [e-commerce, hospitality, craft] }
+- { id: luxe-contrast, display: Cormorant Garamond, text: Manrope, mood: premium, uses: [fashion, real-estate, spa] }
+- { id: friendly-rounded, display: Bricolage Grotesque, text: DM Sans, mono: DM Mono, mood: friendly, uses: [productivity, education, consumer] }
+- { id: source-family, display: Source Sans 3, text: Source Sans 3, mono: Source Code Pro, mood: dependable, uses: [enterprise, finance, legal] }
+- { id: literary-nature, display: Literata, text: Nunito Sans, mood: calm, uses: [travel, wellness, nonprofit] }
+- { id: geist-modern, display: Geist, text: Geist, mono: Geist Mono, mood: contemporary, uses: [ai-product, consumer-app] }
+- { id: newsprint, display: Playfair Display, text: Libre Franklin, mood: journalistic, uses: [news, editorial] }
+- { id: swiss-neo, display: Inter Tight, text: IBM Plex Sans, mood: neutral, uses: [saas, tools] }
+- { id: condensed-data, display: IBM Plex Sans Condensed, text: IBM Plex Sans, mono: IBM Plex Mono, mood: dense, uses: [analytics, ops] }
+- { id: retro-pixel, display: VT323, text: Atkinson Hyperlegible, mood: nostalgic, uses: [retro, event] }
+- { id: playful-heavy, display: Bricolage Grotesque, text: Manrope, mono: Space Mono, mood: energetic, uses: [gaming, events, kids] }
+- { id: slab-sturdy, display: Zilla Slab, text: Public Sans, mood: sturdy, uses: [civic, industrial, outdoor] }
+- { id: recursive-casual, display: Recursive, text: Recursive, mono: Recursive Mono, mood: playful-technical, uses: [dev-tool, education] }
+- { id: noto-global, display: Noto Serif, text: Noto Sans, mood: global, uses: [multilingual, CJK, RTL], note: "broadest script coverage; pick Noto variants per script" }

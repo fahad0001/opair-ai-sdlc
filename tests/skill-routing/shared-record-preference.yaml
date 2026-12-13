@@ -1,0 +1,7 @@
+skill: shared-record-preference
+prompts:
+  - "From now on always use pnpm"
+  - "We never use default exports"
+  - "I prefer short commit messages"
+  - "Stop adding emojis to UI copy"
+  - "Remember that we use British spelling"

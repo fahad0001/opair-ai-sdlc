@@ -1,0 +1,45 @@
+name: scrum
+title: Scrum (time-boxed sprints)
+board:
+  columns: [draft, specified, designed, built, verified, accepted]
+  wip: {}
+cadence: { sprint: 2w, planning: sprint-start, daily: true, review: sprint-end, retrospective: sprint-end }
+metrics: [velocity, sprint-burndown, commitment-reliability, escaped-defects]
+estimation: { unit: points, scale: [1, 2, 3, 5, 8, 13] }
+roles: [product-owner, scrum-master, developer]
+practices:
+  - Sprint goal fixed during the sprint; scope negotiated with the product owner.
+  - Refinement keeps two sprints of specified (G1) requirements.
+  - The retro job (fw retro) runs at sprint end.
+adds:
+  types:
+    iteration:
+      prefix: ITR
+      dir: spec/iterations
+      title: Iteration (sprint, cycle)
+      lifecycle: iteration
+      fields:
+        start: { type: string }
+        end: { type: string }
+        capacity: { type: number }
+        goal: { type: string }
+      sections:
+        - { name: Goal, required: true }
+        - { name: Scope, hint: "The requirements (and slices) committed for this iteration" }
+        - { name: Review notes }
+        - { name: Retrospective }
+      links:
+        relates-to: {}
+  lifecycles:
+    iteration:
+      initial: planned
+      states: [planned, active, review, closed]
+      transitions:
+        - { from: planned, to: active, gate: iteration-start }
+        - { from: active, to: review }
+        - { from: review, to: closed }
+  gates:
+    iteration-start:
+      title: Iteration planned
+      checks:
+        - { kind: sections, require: [Goal, Scope] }

@@ -1,0 +1,7 @@
+skill: ba-plan-iteration
+prompts:
+  - "Plan the next sprint"
+  - "What should we pull into development next?"
+  - "Replenish the kanban board"
+  - "Pick work for the six-week cycle"
+  - "Do we have capacity for REQ-SHOP-PN6T this sprint?"

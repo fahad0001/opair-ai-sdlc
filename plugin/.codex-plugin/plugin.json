@@ -1,0 +1,35 @@
+{
+  "name": "ai-sdlc",
+  "version": "4.0.0",
+  "description": "AI SDLC Framework v4: agents, skills, hooks, gates and one shared project memory for spec-driven delivery with AI coding agents. Any document set, methodology, team shape and repository topology; tools and guardrails are pluggable.",
+  "author": {
+    "name": "Hafiz Fahad Siddique"
+  },
+  "homepage": "https://github.com/fahad0001/opair-ai-sdlc",
+  "repository": "https://github.com/fahad0001/opair-ai-sdlc",
+  "license": "MIT",
+  "keywords": [
+    "sdlc",
+    "requirements",
+    "traceability",
+    "memory",
+    "agents",
+    "skills",
+    "hooks",
+    "gates",
+    "guardrails",
+    "spec-driven"
+  ],
+  "skills": "./skills/",
+  "hooks": "./com.openai/hooks/hooks.json",
+  "interface": {
+    "displayName": "AI SDLC Framework",
+    "shortDescription": "Agents, skills, gates and shared memory for spec-driven delivery",
+    "developerName": "Hafiz Fahad Siddique",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ]
+  }
+}

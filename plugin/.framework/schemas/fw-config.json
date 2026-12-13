@@ -1,0 +1,495 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fw/fw-config.json",
+  "title": "project/fw.config.json",
+  "type": "object",
+  "required": [
+    "schema",
+    "project",
+    "way"
+  ],
+  "properties": {
+    "schema": {
+      "const": 4
+    },
+    "project": {
+      "type": "object",
+      "required": [
+        "key",
+        "name"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9]{0,11}$"
+        },
+        "name": {
+          "type": "string"
+        },
+        "defaultArea": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "way": {
+      "type": "object",
+      "properties": {
+        "documents": {
+          "type": "string"
+        },
+        "methodology": {
+          "type": "string"
+        },
+        "team": {
+          "type": "string"
+        },
+        "topology": {
+          "type": "string"
+        }
+      }
+    },
+    "repos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "component"
+        ],
+        "properties": {
+          "component": {
+            "type": "string"
+          },
+          "folder": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "components": {
+      "type": "object"
+    },
+    "people": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "roles": {
+            "type": "array"
+          },
+          "teams": {
+            "type": "array"
+          },
+          "accounts": {
+            "type": "array"
+          }
+        }
+      }
+    },
+    "harnesses": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "copilot",
+          "claude",
+          "opencode",
+          "codex",
+          "cursor",
+          "gemini"
+        ]
+      }
+    },
+    "models": {
+      "type": "object",
+      "properties": {
+        "tiers": {
+          "type": "object",
+          "properties": {
+            "light": {
+              "type": "object",
+              "properties": {
+                "copilot": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "claude": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "opencode": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "codex": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "standard": {
+              "type": "object",
+              "properties": {
+                "copilot": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "claude": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "opencode": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "codex": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "strong": {
+              "type": "object",
+              "properties": {
+                "copilot": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "claude": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "opencode": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "codex": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "roles": {
+          "type": "object"
+        },
+        "policy": {
+          "type": "object"
+        },
+        "escalateAfterFailures": {
+          "type": "integer"
+        },
+        "contextBudget": {
+          "type": "object"
+        }
+      }
+    },
+    "gates": {
+      "type": "object",
+      "properties": {
+        "coverageMin": {
+          "type": "number"
+        },
+        "mutationOnChanged": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "enum": [
+                "report",
+                "gate"
+              ]
+            },
+            "breakBelow": {
+              "type": "number"
+            }
+          }
+        },
+        "verifyLoops": {
+          "type": "integer"
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "connector"
+            ]
+          }
+        },
+        "watch": {
+          "type": "object"
+        },
+        "notify": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "dashboard",
+              "desktop"
+            ]
+          }
+        }
+      }
+    },
+    "deliverables": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "connector"
+        ],
+        "properties": {
+          "connector": {
+            "type": "string"
+          },
+          "mapping": {
+            "type": "string"
+          },
+          "types": {
+            "type": "array"
+          },
+          "per": {
+            "enum": [
+              "item",
+              "slice"
+            ]
+          },
+          "states": {
+            "type": "array"
+          },
+          "when": {
+            "enum": [
+              "designImpact"
+            ]
+          },
+          "draftState": {
+            "type": "string"
+          },
+          "statusMap": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "connectors": {
+      "type": "object"
+    },
+    "embeddings": {
+      "type": "object",
+      "properties": {
+        "provider": {
+          "enum": [
+            "off",
+            "command",
+            "http"
+          ]
+        },
+        "model": {},
+        "endpoint": {},
+        "command": {}
+      }
+    },
+    "autonomy": {
+      "type": "object",
+      "properties": {
+        "level": {
+          "enum": [
+            "A0",
+            "A1",
+            "A2",
+            "A3"
+          ]
+        },
+        "byPriority": {
+          "type": "object"
+        },
+        "budgets": {
+          "type": "object"
+        },
+        "killSwitch": {
+          "type": "boolean"
+        }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "description": "Switch the MCP server (mcp), agent CLI runs (headless) and agent SDK runs (sdk) off for this project; hubCi and centralGraph are reserved.",
+      "properties": {
+        "mcp": {
+          "type": "boolean"
+        },
+        "headless": {
+          "type": "boolean"
+        },
+        "sdk": {
+          "type": "boolean"
+        },
+        "hubCi": {
+          "type": "boolean"
+        },
+        "centralGraph": {
+          "type": "boolean"
+        }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "description": "Unattended runs through agent CLIs (fw run-agent) and agent SDKs (sdk/, fw run-agent --sdk).",
+      "properties": {
+        "defaultCli": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "claude",
+            "copilot",
+            "codex",
+            "opencode",
+            null
+          ]
+        },
+        "followUps": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cli": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "permissionMode": {
+                "type": "string"
+              },
+              "allowedTools": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "maxTurns": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "allowAllTools": {
+                "type": "boolean"
+              },
+              "allowTools": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "sandbox": {
+                "type": "string"
+              },
+              "model": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "bin": {
+                "type": "string"
+              },
+              "extraArgs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "sdk": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "permissionMode": {
+                "type": "string"
+              },
+              "allowedTools": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "sandboxMode": {
+                "type": "string"
+              },
+              "model": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "commands": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "trace": {
+      "type": "object"
+    },
+    "preferences": {
+      "type": "object"
+    },
+    "design": {
+      "type": "object"
+    },
+    "dashboard": {
+      "type": "object"
+    },
+    "federation": {
+      "type": "object"
+    }
+  }
+}

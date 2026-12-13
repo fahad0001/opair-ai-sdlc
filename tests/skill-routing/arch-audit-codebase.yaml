@@ -1,0 +1,7 @@
+skill: arch-audit-codebase
+prompts:
+  - "Audit the frontend repo architecture"
+  - "Where does the backend break our layering rules?"
+  - "Assess the code quality hot spots"
+  - "Check the codebase against our decisions"
+  - "What architectural risks does this repo have?"

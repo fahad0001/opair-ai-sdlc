@@ -1,0 +1,7 @@
+skill: dev-implement-slice
+prompts:
+  - "Implement REQ-SHOP-PN6T in the frontend"
+  - "Write the code for the empty state requirement"
+  - "Build this slice"
+  - "Continue implementing the cart summary"
+  - "Make the failing criteria pass"

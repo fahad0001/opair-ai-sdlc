@@ -1,0 +1,7 @@
+skill: re-review-requirements
+prompts:
+  - "Review the requirements of the checkout feature"
+  - "Are these requirements testable?"
+  - "Find duplicate or conflicting requirements"
+  - "Quality check before G1"
+  - "Review the imported requirements"

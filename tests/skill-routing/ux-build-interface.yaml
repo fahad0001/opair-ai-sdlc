@@ -1,0 +1,7 @@
+skill: ux-build-interface
+prompts:
+  - "Build the settings page UI"
+  - "Implement this screen with our components"
+  - "Make the form look less generic"
+  - "Create the card layout for the checkout view"
+  - "Write the React component for the empty state"

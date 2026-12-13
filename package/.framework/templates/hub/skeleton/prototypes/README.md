@@ -1,0 +1,1 @@
+The prototype workspace. Each prototype lives in its own folder (`prototypes/<PROTO-ID>/`) and uses the product's design system, tokens, components, lint and architecture rules. Screenshots in `screenshots/` become test baselines at incubation.

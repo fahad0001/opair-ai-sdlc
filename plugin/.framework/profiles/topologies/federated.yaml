@@ -1,0 +1,10 @@
+name: federated
+title: Parent and children (master hub with node hubs)
+trace: { code: ["src/**", "lib/**", "app/**", "packages/**", "services/**"], tests: ["**/*.test.*", "**/*.spec.*", "**/test/**", "**/tests/**"] }
+federation: true
+notes: >
+  A parent hub (programme, product line or central spec repo) lists child hubs in
+  federation.children; each child sets federation.parent. Children keep their own memory;
+  the parent reads them for cross-project trace, impact and reporting, and may share
+  profiles and policy (federation.inherit: [profiles, policy]). IDs from a child are
+  shown with its node key (NODE:REQ-AREA-XXXX). This is the "central spec repo" switch.

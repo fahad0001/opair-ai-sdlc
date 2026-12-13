@@ -1,0 +1,20 @@
+# Example custom document set: copy to project/profiles/documents/product-docs.yaml
+# in a hub and set "way.documents": "product-docs" in project/fw.config.json.
+# It keeps the canonical memory types, lifecycles and gates and only changes the
+# deliverables your organisation hands over. Check it with: fw way --json
+name: product-docs
+title: Product requirements and release notes
+extends: canonical
+deliverables:
+  - name: PRD
+    title: Product Requirements Document
+    sections:
+      - { title: Overview, text: "What {{project.name}} delivers and for whom." }
+      - { title: Features, items: { type: feature, fields: [priority, owner, state], include: [Objective, Scope] } }
+      - { title: Requirements, items: { type: requirement, groupBy: feature, fields: [priority, state], include: [Statement, Acceptance criteria] } }
+      - { title: Open risks, items: { type: risk, state: [open], include: [Description] } }
+  - name: test-plan
+    title: Test plan
+    sections:
+      - { title: Test cases, items: { type: test, groupBy: slice, fields: [level, state], include: [Objective, Steps, Expected results] } }
+      - { title: Coverage, matrix: { rows: requirement, cols: test, rel: verifies } }

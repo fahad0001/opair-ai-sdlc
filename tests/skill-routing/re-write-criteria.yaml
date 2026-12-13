@@ -1,0 +1,7 @@
+skill: re-write-criteria
+prompts:
+  - "Write acceptance criteria for REQ-SHOP-PN6T"
+  - "Turn this statement into Given/When/Then criteria"
+  - "The criteria are vague, sharpen them"
+  - "Add a criterion for the empty-cart case"
+  - "Which criteria are missing for this requirement?"

@@ -1,0 +1,25 @@
+# The v4 delivery flow for one requirement. States and gates come from the
+# canonical profile; this file says who works at each stage and what is handed over.
+version: 1
+stages:
+  - { state: draft, agent: requirements-engineer, gate: G1, approver: owner, handover: "requirement with criteria, flows, error and edge cases; draft test cases", skills: [re-write-requirement, re-write-criteria, re-extract-claims] }
+  - { state: specified, agent: architect, gate: G2, approver: architect, handover: "design impact, decisions, design elements, a test case per criterion and error case", skills: [arch-design-requirement, arch-write-decision, re-derive-tests] }
+  - { state: designed, agent: developer, perSlice: true, gate: G3, approver: none, handover: "tagged tests red then green, CI build and static checks per slice", skills: [dev-implement-slice, dev-write-tests, dev-prove-red-green, dev-fix-from-digest] }
+  - { state: built, agent: verifier, freshContext: true, gate: G4, approver: [verifier, owner], handover: "verdict or findings with cause; CI tests, quality gate, mutation, smoke evidence", skills: [ver-verify-slice, ver-check-mutation, ver-smoke-running-app] }
+  - { state: verified, agent: business-analyst, gate: G5, approver: owner, handover: "sign-off pack; projections published without drift; external approval read back", skills: [ba-draft-signoff, shared-publish] }
+  - { state: accepted, agent: null }
+before:
+  - { item: feature, agent: business-analyst, gate: feature-ready, skills: [ba-kickoff-feature, ba-elicit-needs] }
+  - { item: prototype, agent: ux-prototyper, gate: prototype-ready, skills: [ux-build-prototype, ux-declare-claims] }
+loops:
+  - { from: [designed, built, verified], to: specified, cause: spec-gap }
+  - { from: [built, verified], to: designed, cause: design-conflict }
+  - { from: verified, to: built, cause: code-defect }
+change:
+  from: [specified, designed, built, verified, accepted]
+  to: draft
+  steps: ["fw query impact <ID> lists what the change touches", "a change proposal or direct edit with reason", "re-run the gates from G1"]
+escalation:
+  afterFailures: models.escalateAfterFailures   # default 2: recommend the -strong variant
+  thenQueue: true                               # one more failure: a person decides (fw queue)
+slices: "A requirement implemented in several repos reaches Built and Verified only when every slice has; an e2e slice verifies it end to end."

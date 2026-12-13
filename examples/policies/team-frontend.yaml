@@ -1,0 +1,9 @@
+# Example team layer: copy to project/teams/frontend/policy.yaml in a hub.
+# It applies when the team is selected: FW_TEAM=frontend in a person's environment,
+# or "team": "frontend" in project/fw.config.json. A team layer can only add limits on
+# top of the project layer.
+policy: 1
+shell:
+  ask: ["npx * --yes*"]
+paths:
+  ask: ["package.json", "**/package-lock.json", "**/yarn.lock"]

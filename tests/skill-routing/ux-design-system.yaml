@@ -1,0 +1,7 @@
+skill: ux-design-system
+prompts:
+  - "Generate design tokens from our direction"
+  - "Create a DESIGN.md for the project"
+  - "Update the tokens after DESIGN.md changed"
+  - "Set up spacing and type scales"
+  - "We need a colour palette with accessible contrast"

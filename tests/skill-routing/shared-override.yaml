@@ -1,0 +1,7 @@
+skill: shared-override
+prompts:
+  - "/shared-override REQ-SHOP-PN6T G3"
+  - "We accept the coverage gap for this release, record it"
+  - "Continue past G4 although mutation testing is not set up"
+  - "Record that the build check is waived until Friday"
+  - "How do I get past this gate without approval?"

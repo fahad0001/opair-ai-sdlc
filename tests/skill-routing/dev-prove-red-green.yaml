@@ -1,0 +1,7 @@
+skill: dev-prove-red-green
+prompts:
+  - "Prove the new tests actually catch the bug"
+  - "Record red-green evidence for this slice"
+  - "Am I done with REQ-SHOP-PN6T?"
+  - "Show that the test fails before my change"
+  - "The stop hook says not done, what do I need?"

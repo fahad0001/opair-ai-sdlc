@@ -1,0 +1,7 @@
+skill: dev-e2e-write-tests
+prompts:
+  - "Write the e2e test for the checkout requirement"
+  - "Add an end-to-end test for the empty state"
+  - "Cover this requirement across frontend and backend"
+  - "Create a Playwright scenario for ERR1"
+  - "Which criteria need e2e coverage?"
