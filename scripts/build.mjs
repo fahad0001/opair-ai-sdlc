@@ -8,13 +8,13 @@
 // package/.framework (engine). Run: npm run build
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PKG = path.join(ROOT, 'package');
 const PLUGIN = path.join(ROOT, 'plugin');
-const inst = await import(path.join(PKG, '.framework', 'lib', 'install.mjs'));
-const { VERSION } = await import(path.join(PKG, '.framework', 'lib', 'config.mjs'));
+const inst = await import(pathToFileURL(path.join(PKG, '.framework', 'lib', 'install.mjs')).href);
+const { VERSION } = await import(pathToFileURL(path.join(PKG, '.framework', 'lib', 'config.mjs')).href);
 const pkgJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
 const REPO = String(pkgJson.repository?.url || '').replace(/^git\+/, '').replace(/\.git$/, '');
 const cfg = JSON.parse(fs.readFileSync(path.join(PKG, '.framework', 'templates', 'hub', 'fw.config.json'), 'utf8'));

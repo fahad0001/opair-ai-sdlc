@@ -12,13 +12,13 @@
 // so a stale generated file fails the build.
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PKG = path.join(ROOT, 'package');
 const FW = path.join(PKG, '.framework');
-const { parse: yaml } = await import(path.join(FW, 'lib', 'vendor', 'yaml.mjs'));
-const { VERSION } = await import(path.join(FW, 'lib', 'config.mjs'));
+const { parse: yaml } = await import(pathToFileURL(path.join(FW, 'lib', 'vendor', 'yaml.mjs')).href);
+const { VERSION } = await import(pathToFileURL(path.join(FW, 'lib', 'config.mjs')).href);
 const problems = [];
 const bad = (area, msg) => problems.push(`${area}: ${msg}`);
 const read = (f) => fs.readFileSync(f, 'utf8');
@@ -91,7 +91,7 @@ for (const f of ['package/.github/agents/conductor.agent.md', 'package/.github/h
 }
 
 // 5b. Every `fw <command>` in skills, agents, prompts, instructions and docs exists, with real flags
-const { COMMANDS } = await import(path.join(FW, 'commands', 'index.mjs'));
+const { COMMANDS } = await import(pathToFileURL(path.join(FW, 'commands', 'index.mjs')).href);
 const byName = Object.fromEntries(COMMANDS.map((c) => [c.name, c]));
 const GLOBAL = new Set(['json', 'help', 'role', 'dir', 'yes', 'force', 'harness', 'dryRun', 'apply', 'repo', 'session', 'for', 'slice', 'budget']);
 const camel = (x) => x.replace(/-([a-z])/g, (_, c) => c.toUpperCase());

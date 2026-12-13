@@ -14,13 +14,16 @@ const ledgerTypes = (dir) => open(dir).ledger.read({}).map((e) => e.type);
 test('run-agent builds each CLI command line from the verified flags', () => {
   const dir = tmpProject({ harnesses: ['claude', 'copilot', 'codex', 'opencode'] });
   const cmd = (h) => cli(dir, ['run-agent', 'developer', ID, '--harness', h, '--dry-run', '--json']).json().command;
-  assert.match(cmd('claude'), /^claude -p '.*' --output-format json --agent developer --permission-mode acceptEdits --allowedTools Bash,Read,Edit,Write,Glob,Grep,mcp__fw$/);
-  assert.match(cmd('copilot'), /^copilot -p '.*' --agent developer -s --allow-all-tools$/);
-  assert.match(cmd('codex'), /^codex exec --json --sandbox workspace-write '.*\.codex\/agents\/developer\.toml.*'$/);
-  assert.match(cmd('opencode'), /^opencode run --format json --agent developer '.*'$/);
-  for (const h of ['claude', 'copilot', 'codex', 'opencode']) assert.doesNotMatch(cmd(h), /["%<>]/, 'the prompt passes through any shell');
+  // The prompt is quoted for the platform's shell: single quotes on POSIX, double quotes on Windows.
+  const Q = process.platform === 'win32' ? '"' : "'";
+  const q = (s) => s.replaceAll("'", Q);
+  assert.match(cmd('claude'), new RegExp(q("^claude -p '.*' --output-format json --agent developer --permission-mode acceptEdits --allowedTools Bash,Read,Edit,Write,Glob,Grep,mcp__fw$")));
+  assert.match(cmd('copilot'), new RegExp(q("^copilot -p '.*' --agent developer -s --allow-all-tools$")));
+  assert.match(cmd('codex'), new RegExp(q("^codex exec --json --sandbox workspace-write '.*\\.codex/agents/developer\\.toml.*'$")));
+  assert.match(cmd('opencode'), new RegExp(q("^opencode run --format json --agent developer '.*'$")));
+  for (const h of ['claude', 'copilot', 'codex', 'opencode']) assert.doesNotMatch(cmd(h).slice(cmd(h).indexOf(Q) + 1, cmd(h).lastIndexOf(Q)), /["'%<>]/, 'the prompt passes through any shell');
   const custom = tmpProject({ harnesses: ['claude'], runtime: { commands: { claude: 'my-wrapper --role {role} -p {prompt}' } } });
-  assert.match(cli(custom, ['run-agent', 'architect', ID, '--harness', 'claude', '--dry-run', '--json']).json().command, /^my-wrapper --role architect -p '/);
+  assert.match(cli(custom, ['run-agent', 'architect', ID, '--harness', 'claude', '--dry-run', '--json']).json().command, /^my-wrapper --role architect -p ['"]/);
   const r = cli(dir, ['run-agent', 'nobody', ID, '--dry-run']);
   assert.equal(r.code, 2);
   assert.match(r.err, /no agent "nobody"/);

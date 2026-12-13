@@ -12,7 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FW = path.join(ROOT, 'package', '.framework', 'fw.mjs');
@@ -208,7 +208,7 @@ fs.mkdirSync(path.join(HUB, 'deliverables'), { recursive: true });
 for (const d of ['SRS', 'SDD', 'STD']) fw(['generate', d, '--out', path.join(HUB, 'deliverables', `${d}.md`)], { ok: [0, 1] });
 
 // 8. A dashboard snapshot anyone can open without running anything.
-const { exportDashboard } = await import(path.join(ROOT, 'package', '.framework', 'dashboard', 'server.mjs'));
+const { exportDashboard } = await import(pathToFileURL(path.join(ROOT, 'package', '.framework', 'dashboard', 'server.mjs')).href);
 await exportDashboard({ cwd: HUB, file: path.join(HUB, 'dashboard.html') });
 
 // 9. Tidy: no cache, no secrets, nothing machine-specific.

@@ -5,12 +5,12 @@
 // Run: npm run docs   (CI fails if they are stale: npm run docs && git diff --exit-code)
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FW = path.join(ROOT, 'package', '.framework');
-const { COMMANDS } = await import(path.join(FW, 'commands', 'index.mjs'));
-const { parse: yaml } = await import(path.join(FW, 'lib', 'vendor', 'yaml.mjs'));
+const { COMMANDS } = await import(pathToFileURL(path.join(FW, 'commands', 'index.mjs')).href);
+const { parse: yaml } = await import(pathToFileURL(path.join(FW, 'lib', 'vendor', 'yaml.mjs')).href);
 const fm = (f) => yaml(fs.readFileSync(f, 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/)[1]);
 
 // docs/cli.md
