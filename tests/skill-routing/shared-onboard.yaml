@@ -1,0 +1,7 @@
+skill: shared-onboard
+prompts:
+  - "Set up the framework in this spec repo"
+  - "I just joined the project, get me ready"
+  - "Link the backend repo to the hub"
+  - "Why does fw doctor complain about tokens?"
+  - "Initialise a hub for a new product"

@@ -1,0 +1,7 @@
+target: azure-devops.user-story
+workItemType: User Story
+fields:
+  System.Title: "render(story-summary.md)"
+  System.Description: "render(requirement-description.md)"
+  Microsoft.VSTS.Common.Priority: "map(requirement.priority, {P0: 1, P1: 2, P2: 3, P3: 4})"
+required: [System.Title]

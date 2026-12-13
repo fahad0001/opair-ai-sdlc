@@ -1,0 +1,7 @@
+skill: dev-plan-slice
+prompts:
+  - "Plan the frontend slice of REQ-SHOP-PN6T"
+  - "How should I approach implementing this requirement?"
+  - "Break this slice into steps"
+  - "What do I change first for this requirement?"
+  - "Plan the backend work for the checkout API"

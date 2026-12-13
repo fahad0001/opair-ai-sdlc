@@ -1,0 +1,18 @@
+{
+  "feature": "FEAT-SHOP-NTC0",
+  "requirements": [
+    "REQ-SHOP-W31A",
+    "REQ-SHOP-DEYP",
+    "REQ-SHOP-WFDH"
+  ],
+  "prototype": "PROTO-SHOP-996D",
+  "decision": "ADR-SHOP-W2ZP",
+  "design": "DES-SHOP-E7D5",
+  "finding": "VER-SHOP-025X",
+  "knowledge": [
+    "KNW-SHOP-H8J3",
+    "KNW-SHOP-ETHB"
+  ],
+  "rule": "RULE-SHOP-QF2N",
+  "risk": "RSK-SHOP-3ATW"
+}

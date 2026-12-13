@@ -1,0 +1,7 @@
+skill: re-elicit-requirement
+prompts:
+  - "Turn this need into a requirement"
+  - "Write the requirement for showing an empty state"
+  - "Split this paragraph into separate requirements"
+  - "Create a requirement from prototype claim CLM2"
+  - "Who owns this requirement and which repos implement it?"

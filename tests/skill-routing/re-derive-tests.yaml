@@ -1,0 +1,7 @@
+skill: re-derive-tests
+prompts:
+  - "Derive test cases for REQ-SHOP-PN6T"
+  - "Which criteria have no test case yet?"
+  - "Write the test specification for the checkout requirements"
+  - "Add an e2e test case for the checkout flow"
+  - "Create test cases for the error cases"

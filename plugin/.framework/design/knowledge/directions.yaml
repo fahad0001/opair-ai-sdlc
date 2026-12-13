@@ -1,0 +1,172 @@
+# Visual directions. A direction sets the look (palette recipe, type, shape,
+# depth, density, motion), never the page structure: structure comes from the
+# job the page does. Colours are OKLCH recipes so any brand hue can be plugged in.
+# Fonts are open-licensed (SIL OFL or Apache) and available from Google Fonts or Fontsource.
+- id: editorial
+  name: Editorial
+  mood: considered, literate, calm authority
+  fits: [blog, editorial, docs, nonprofit, legal, education, portfolio, agency]
+  avoid: [data-dense dashboards, games]
+  palette: { neutral: { hue: 70, chroma: 0.01 }, paper: "oklch(0.985 0.006 85)", ink: "oklch(0.22 0.01 70)", accent: { hue: 25, chroma: 0.14, lightness: 0.52 }, rule: "accent used for links and one key action only" }
+  type: { display: "Fraunces", text: "Source Serif 4", ui: "Public Sans", mono: "IBM Plex Mono", scale: 1.25, measure: "60-72ch" }
+  shape: { radius: 2px, borders: hairline, shadow: none }
+  density: airy
+  motion: subtle
+  moves: [generous leading (1.6), drop caps or large first paragraph, real pull quotes from the content, image captions with credits]
+  donts: [gradient headlines, icon tiles above headings, centred long paragraphs]
+- id: swiss-utility
+  name: Swiss utility
+  mood: precise, neutral, grid-led
+  fits: [saas-dashboard, internal-tools, dev-tool, productivity, government, data-viz, automotive-industrial]
+  avoid: [spa-beauty, kids]
+  palette: { neutral: { hue: 250, chroma: 0.008 }, paper: "oklch(0.99 0 0)", ink: "oklch(0.2 0.01 250)", accent: { hue: 255, chroma: 0.17, lightness: 0.55 }, rule: "one accent, semantic colours for status only" }
+  type: { display: "Inter Tight", text: "IBM Plex Sans", ui: "IBM Plex Sans", mono: "IBM Plex Mono", scale: 1.2, numerals: tabular }
+  shape: { radius: 6px, borders: 1px subtle, shadow: "minimal, only for overlays" }
+  density: compact
+  motion: subtle
+  moves: [strict 4/8px spacing, aligned numeric columns, clear table hierarchy, keyboard shortcuts surfaced]
+  donts: [decorative illustrations in work surfaces, cards nested in cards, more than one accent]
+- id: terminal-mono
+  name: Terminal mono
+  mood: developer-native, honest, fast
+  fits: [dev-tool, ai-product, docs, crypto]
+  avoid: [healthcare, kids, hospitality]
+  palette: { neutral: { hue: 150, chroma: 0.005 }, paper: "oklch(0.16 0.005 150)", ink: "oklch(0.92 0.01 150)", accent: { hue: 145, chroma: 0.16, lightness: 0.78 }, rule: "dark by default with a real light theme; accent like a prompt cursor" }
+  type: { display: "JetBrains Mono", text: "IBM Plex Sans", ui: "IBM Plex Sans", mono: "JetBrains Mono", scale: 1.2 }
+  shape: { radius: 4px, borders: 1px, shadow: none }
+  density: compact
+  motion: subtle
+  moves: [real command examples that copy, keyboard-first navigation, diff and log styling, latency shown honestly]
+  donts: [fake terminal typing animations on load, neon glow everywhere, low-contrast grey on black]
+- id: soft-tactile
+  name: Soft tactile
+  mood: friendly, rounded, approachable
+  fits: [productivity, education, fitness-wellness, social, mobile-utility, kids]
+  avoid: [legal, government, data-dense]
+  palette: { neutral: { hue: 280, chroma: 0.012 }, paper: "oklch(0.98 0.008 280)", ink: "oklch(0.25 0.02 280)", accent: { hue: 300, chroma: 0.12, lightness: 0.62 }, rule: "pastel surfaces with one saturated action colour; check contrast on tinted surfaces" }
+  type: { display: "Bricolage Grotesque", text: "DM Sans", ui: "DM Sans", mono: "DM Mono", scale: 1.25 }
+  shape: { radius: 16px, borders: none, shadow: "soft, layered, low opacity" }
+  density: comfortable
+  motion: expressive
+  moves: [springy press states, illustrated empty states made for the product, large touch targets]
+  donts: [grey text on pastel, shadows on every element, bouncing everything]
+- id: warm-craft
+  name: Warm craft
+  mood: handmade, human, local
+  fits: [e-commerce, restaurant-hospitality, nonprofit, spa-beauty, travel, event]
+  avoid: [dev-tool, fintech]
+  palette: { neutral: { hue: 60, chroma: 0.02 }, paper: "oklch(0.97 0.015 80)", ink: "oklch(0.25 0.03 50)", accent: { hue: 40, chroma: 0.13, lightness: 0.55 }, rule: "earthy neutrals, accent from the product photography" }
+  type: { display: "Instrument Serif", text: "Work Sans", ui: "Work Sans", mono: "IBM Plex Mono", scale: 1.333 }
+  shape: { radius: 10px, borders: "1px warm", shadow: subtle }
+  density: comfortable
+  motion: subtle
+  moves: [real product photography as hero, story of the maker, tactile textures used sparingly]
+  donts: [stock photos, invented testimonials, sale countdown timers]
+- id: data-dense-pro
+  name: Data-dense professional
+  mood: serious, information-rich, trustworthy
+  fits: [fintech, data-viz, internal-tools, healthcare, automotive-industrial, saas-dashboard]
+  avoid: [portfolio, spa-beauty]
+  palette: { neutral: { hue: 240, chroma: 0.01 }, paper: "oklch(0.985 0.003 240)", ink: "oklch(0.21 0.015 240)", accent: { hue: 230, chroma: 0.12, lightness: 0.5 }, rule: "colour encodes meaning (status, series), never decoration; colour-blind safe series" }
+  type: { display: "IBM Plex Sans", text: "IBM Plex Sans", ui: "IBM Plex Sans Condensed", mono: "IBM Plex Mono", scale: 1.15, numerals: tabular }
+  shape: { radius: 4px, borders: "1px grid lines", shadow: none }
+  density: dense
+  motion: none
+  moves: [sticky headers, right-aligned numbers, inline sparklines, density toggle, exportable tables]
+  donts: [3D charts, pie charts with many slices, animation on data refresh beyond a highlight]
+- id: calm-clinical
+  name: Calm clinical
+  mood: reassuring, clear, accessible first
+  fits: [healthcare, government, insurance, education, nonprofit]
+  avoid: [gaming, crypto]
+  palette: { neutral: { hue: 200, chroma: 0.01 }, paper: "oklch(0.99 0.004 200)", ink: "oklch(0.24 0.02 220)", accent: { hue: 190, chroma: 0.1, lightness: 0.5 }, rule: "AA minimum everywhere, AAA for body text; never colour alone" }
+  type: { display: "Atkinson Hyperlegible", text: "Atkinson Hyperlegible", ui: "Atkinson Hyperlegible", mono: "IBM Plex Mono", scale: 1.2, size: "18px body" }
+  shape: { radius: 8px, borders: 1px, shadow: subtle }
+  density: comfortable
+  motion: minimal
+  moves: [plain-language headings, one task per screen, clear progress for multi-step forms, generous error recovery]
+  donts: [jargon, hidden fees or terms, timeouts without warning]
+- id: luxe-minimal
+  name: Luxe minimal
+  mood: restrained, premium, quiet confidence
+  fits: [fashion, real-estate, spa-beauty, hospitality, automotive, portfolio]
+  avoid: [internal-tools, data-viz]
+  palette: { neutral: { hue: 80, chroma: 0.006 }, paper: "oklch(0.97 0.004 80)", ink: "oklch(0.18 0.005 80)", accent: { hue: 80, chroma: 0.04, lightness: 0.45 }, rule: "near-monochrome; photography carries colour" }
+  type: { display: "Cormorant Garamond", text: "Manrope", ui: "Manrope", mono: "IBM Plex Mono", scale: 1.414, tracking: "slightly open on small caps only" }
+  shape: { radius: 0px, borders: none, shadow: none }
+  density: airy
+  motion: subtle
+  moves: [large confident imagery, slow cross-fades (300-500ms), whitespace as the luxury]
+  donts: [busy layouts, discount banners, more than two typefaces]
+- id: playful-bold
+  name: Playful bold
+  mood: energetic, loud, youthful
+  fits: [gaming, social, event, kids, music-media, consumer-app]
+  avoid: [legal, healthcare, government]
+  palette: { neutral: { hue: 20, chroma: 0.01 }, paper: "oklch(0.98 0.01 90)", ink: "oklch(0.2 0.02 270)", accent: { hue: 30, chroma: 0.2, lightness: 0.65 }, secondary: { hue: 200, chroma: 0.15, lightness: 0.6 }, rule: "two strong hues in tension, large flat areas" }
+  type: { display: "Bricolage Grotesque", text: "Manrope", ui: "Manrope", mono: "Space Mono", scale: 1.5 }
+  shape: { radius: 20px, borders: "2px ink outlines", shadow: "hard offset shadow (4px 4px 0 ink)" }
+  density: comfortable
+  motion: expressive
+  moves: [oversized type, sticker-like accents, satisfying micro-interactions with springs]
+  donts: [motion without reduced-motion fallback, unreadable text over images]
+- id: brutalist-raw
+  name: Brutalist raw
+  mood: blunt, structural, anti-polish
+  fits: [portfolio, agency, music-media, event, editorial]
+  avoid: [healthcare, fintech, government]
+  palette: { neutral: { hue: 0, chroma: 0 }, paper: "oklch(1 0 0)", ink: "oklch(0 0 0)", accent: { hue: 110, chroma: 0.2, lightness: 0.9 }, rule: "black, white, one shock colour" }
+  type: { display: "Space Grotesk", text: "Space Grotesk", ui: "Space Mono", mono: "Space Mono", scale: 1.618 }
+  shape: { radius: 0px, borders: "3px solid", shadow: none }
+  density: mixed
+  motion: abrupt
+  moves: [visible grid, system UI aesthetics on purpose, oversized numbers]
+  donts: [using it for trust-critical flows, illegible layouts, hiding navigation]
+- id: glass-depth
+  name: Glass and depth
+  mood: layered, luminous, modern OS
+  fits: [ai-product, consumer-app, music-media, automotive]
+  avoid: [government, data-dense, low-end devices]
+  palette: { neutral: { hue: 260, chroma: 0.02 }, paper: "oklch(0.2 0.03 260)", ink: "oklch(0.96 0.01 260)", accent: { hue: 210, chroma: 0.14, lightness: 0.72 }, rule: "translucent layers over a real backdrop, never over flat colour; solid fallback when backdrop-filter is unsupported or reduced-transparency is requested" }
+  type: { display: "Geist", text: "Geist", ui: "Geist", mono: "Geist Mono", scale: 1.25 }
+  shape: { radius: 14px, borders: "1px inner highlight", shadow: "soft ambient" }
+  density: comfortable
+  motion: expressive
+  moves: [depth by blur and elevation, parallax only on pointer with reduced-motion off]
+  donts: [glass on every surface, text contrast below AA on blurred backgrounds]
+- id: retro-web
+  name: Retro web
+  mood: nostalgic, hand-coded, fun
+  fits: [portfolio, event, music-media, community]
+  avoid: [fintech, healthcare, enterprise]
+  palette: { neutral: { hue: 230, chroma: 0.02 }, paper: "oklch(0.95 0.02 100)", ink: "oklch(0.2 0.05 270)", accent: { hue: 260, chroma: 0.2, lightness: 0.45 }, rule: "web-safe-inspired, but meet modern contrast" }
+  type: { display: "VT323", text: "Atkinson Hyperlegible", ui: "Atkinson Hyperlegible", mono: "VT323", scale: 1.25 }
+  shape: { radius: 0px, borders: "2px outset", shadow: "bevel" }
+  density: mixed
+  motion: abrupt
+  moves: [visible underlined links, tiled patterns used sparingly, guestbook-style interactivity]
+  donts: [autoplay audio, marquee for essential content, blinking]
+- id: nature-organic
+  name: Nature organic
+  mood: grounded, sustainable, unhurried
+  fits: [travel, fitness-wellness, nonprofit, food, real-estate, outdoor]
+  avoid: [dev-tool, crypto]
+  palette: { neutral: { hue: 120, chroma: 0.015 }, paper: "oklch(0.97 0.012 110)", ink: "oklch(0.24 0.03 140)", accent: { hue: 145, chroma: 0.09, lightness: 0.48 }, rule: "greens and earth tones from real photography" }
+  type: { display: "Literata", text: "Nunito Sans", ui: "Nunito Sans", mono: "IBM Plex Mono", scale: 1.25 }
+  shape: { radius: 12px, borders: none, shadow: subtle }
+  density: comfortable
+  motion: subtle
+  moves: [full-bleed landscape photography with credits, maps and seasonality, slow fades]
+  donts: [leaf clip-art, green-washing claims without evidence]
+- id: corporate-trust
+  name: Corporate trust
+  mood: dependable, clear, conventional on purpose
+  fits: [fintech, insurance, b2b-saas, legal, government, enterprise]
+  avoid: [portfolio, gaming]
+  palette: { neutral: { hue: 245, chroma: 0.01 }, paper: "oklch(0.99 0.002 245)", ink: "oklch(0.22 0.02 255)", accent: { hue: 255, chroma: 0.13, lightness: 0.45 }, rule: "deep blue or green accent; status colours reserved" }
+  type: { display: "Source Sans 3", text: "Source Sans 3", ui: "Source Sans 3", mono: "Source Code Pro", scale: 1.25 }
+  shape: { radius: 6px, borders: 1px, shadow: subtle }
+  density: comfortable
+  motion: minimal
+  moves: [plain pricing tables, security and compliance facts with sources, real customer logos only with permission]
+  donts: [purple-to-blue gradients, invented metrics, vague claims]

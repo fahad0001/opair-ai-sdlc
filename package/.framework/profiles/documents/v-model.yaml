@@ -1,0 +1,14 @@
+# V-model: each specification level has a verification level (test `level`).
+name: v-model
+title: V-model (specification levels with matching verification)
+extends: canonical
+deliverables:
+  - name: requirements-by-level
+    title: Requirements by level
+    sections:
+      - { title: Requirements, items: { type: requirement, groupBy: level, fields: [priority, verification, state], include: [Statement, Acceptance criteria] } }
+  - name: verification-by-level
+    title: Verification by level
+    sections:
+      - { title: Tests, items: { type: test, groupBy: level, fields: [slice, state], include: [Objective, Steps, Expected results] } }
+      - { title: Requirements to tests, matrix: { rows: requirement, cols: test, rel: verifies } }

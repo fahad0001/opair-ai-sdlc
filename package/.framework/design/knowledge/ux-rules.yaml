@@ -1,0 +1,62 @@
+# UX rules in three tiers:
+#   floor   never ships (accessibility, honesty, broken layouts). Blocks the ui-ready gate.
+#   reflex  common machine-made defaults. Allowed only with a stated reason
+#           (inline: fw-design-ok <rule>: <reason>, or project/design-ignore.yaml).
+#   finish  craft details. Reported, never blocking.
+# `lint` names the automated rule in design-lint; rules without it are review checks.
+- { id: contrast-text, tier: floor, area: color, rule: "Body text meets 4.5:1 contrast, large text (24px, or 18.66px bold) 3:1, UI boundaries and icons 3:1", lint: contrast }
+- { id: focus-visible, tier: floor, area: a11y, rule: "Every interactive element shows a visible focus indicator; never remove outlines without a replacement", lint: outline-none }
+- { id: alt-text, tier: floor, area: a11y, rule: "Meaningful images have alt text describing their purpose; decorative images use alt=\"\"", lint: img-alt }
+- { id: labelled-controls, tier: floor, area: forms, rule: "Inputs have programmatic labels; placeholder is not a label", lint: input-label }
+- { id: icon-buttons-named, tier: floor, area: a11y, rule: "Icon-only buttons and links have an accessible name", lint: icon-button-name }
+- { id: zoom-allowed, tier: floor, area: a11y, rule: "Never disable pinch zoom (user-scalable=no, maximum-scale=1)", lint: viewport-zoom }
+- { id: reduced-motion, tier: floor, area: motion, rule: "Non-essential motion stops or simplifies under prefers-reduced-motion", lint: reduced-motion }
+- { id: lang-attribute, tier: floor, area: a11y, rule: "The document declares its language", lint: html-lang }
+- { id: keyboard-operable, tier: floor, area: a11y, rule: "Everything clickable is reachable and operable by keyboard; no click handlers on non-interactive elements without role and key handling", lint: click-non-interactive }
+- { id: no-positive-tabindex, tier: floor, area: a11y, rule: "No positive tabindex values", lint: tabindex-positive }
+- { id: no-autoplay-sound, tier: floor, area: media, rule: "Media never autoplays with sound", lint: autoplay-audio }
+- { id: real-content, tier: floor, area: honesty, rule: "No invented facts: no fake testimonials, customer logos, statistics, awards or prices. Use real material or clearly marked placeholders", lint: invented-claims }
+- { id: forms-actually-submit, tier: floor, area: honesty, rule: "A form never shows success without sending data somewhere", lint: fake-submit }
+- { id: phone-layout, tier: floor, area: responsive, rule: "No horizontal scrolling or clipped content at 360px wide", lint: overflow-vw }
+- { id: touch-targets, tier: floor, area: responsive, rule: "Touch targets at least 24x24 CSS px (44x44 for primary mobile actions) with spacing", lint: tiny-targets }
+- { id: min-text-size, tier: floor, area: type, rule: "Body text at least 16px on mobile; nothing essential below 12px", lint: tiny-text }
+- { id: colour-not-alone, tier: floor, area: color, rule: "Colour is never the only way information is conveyed (status, errors, chart series)" }
+- { id: error-recovery, tier: floor, area: forms, rule: "Errors say what went wrong and how to fix it, next to the field, and are announced to assistive tech" }
+- { id: dead-links, tier: floor, area: content, rule: "No href=\"#\" or javascript:void links pretending to navigate", lint: dead-link }
+- { id: purple-blue-gradient, tier: reflex, area: color, rule: "Purple-to-blue (or pink) gradients as the default brand look", lint: ai-gradient }
+- { id: gradient-text, tier: reflex, area: type, rule: "Gradient-filled headline text", lint: gradient-text }
+- { id: one-font-everything, tier: reflex, area: type, rule: "A single default sans (Inter, system-ui, Roboto, Arial) for every role with no typographic hierarchy", lint: default-font-only }
+- { id: emoji-icons, tier: reflex, area: icons, rule: "Emoji used as interface icons", lint: emoji-icons }
+- { id: eyebrow-everywhere, tier: reflex, area: type, rule: "A small uppercase tracked label above every heading", lint: eyebrow-labels }
+- { id: highlight-word, tier: reflex, area: type, rule: "One coloured or gradient word inside every headline", lint: highlight-word }
+- { id: icon-tile-headings, tier: reflex, area: layout, rule: "A rounded square icon tile above every card heading", lint: icon-tiles }
+- { id: cards-in-cards, tier: reflex, area: layout, rule: "Cards nested inside cards", lint: nested-cards }
+- { id: glass-everywhere, tier: reflex, area: depth, rule: "backdrop blur on most surfaces", lint: glass-everywhere }
+- { id: grey-on-colour, tier: reflex, area: color, rule: "Grey text on coloured backgrounds (use a tint of the background hue instead)", lint: grey-on-colour }
+- { id: centred-paragraphs, tier: reflex, area: type, rule: "Centre-aligned paragraphs longer than two lines", lint: centred-long-text }
+- { id: generic-cta, tier: reflex, area: copy, rule: "Generic calls to action (Get started, Learn more, Unlock, Supercharge, Revolutionise) repeated instead of saying what happens", lint: generic-copy }
+- { id: stock-placeholders, tier: reflex, area: content, rule: "Stock photo URLs or lorem ipsum in shipped UI", lint: placeholder-content }
+- { id: hero-overflow, tier: reflex, area: layout, rule: "Hero taller than the first viewport so the primary action is below the fold" }
+- { id: closing-signup, tier: reflex, area: content, rule: "An email signup block closing every page regardless of the page's job" }
+- { id: three-feature-grid, tier: reflex, area: layout, rule: "A three-column icon + title + blurb feature grid as the default section" }
+- { id: dark-mode-default, tier: reflex, area: color, rule: "Dark theme by default for products whose audience and context do not call for it (spa, healthcare, banking)" }
+- { id: too-many-fonts, tier: reflex, area: type, rule: "More than two type families plus a monospace", lint: font-families }
+- { id: off-scale-type, tier: reflex, area: type, rule: "More than eight distinct font sizes (no type scale)", lint: font-sizes }
+- { id: hardcoded-colours, tier: reflex, area: color, rule: "Hard-coded colours where design tokens exist", lint: hardcoded-colours }
+- { id: hover-states, tier: finish, area: interaction, rule: "Interactive elements have hover, active and disabled states" }
+- { id: cursor-pointer, tier: finish, area: interaction, rule: "Clickable non-link elements use cursor:pointer", lint: cursor-pointer }
+- { id: transition-all, tier: finish, area: motion, rule: "Avoid transition: all; name the properties", lint: transition-all }
+- { id: animate-layout-props, tier: finish, area: motion, rule: "Animate transform and opacity, not width/height/top/left", lint: layout-animation }
+- { id: image-dimensions, tier: finish, area: perf, rule: "Images declare width and height (or aspect-ratio) to avoid layout shift", lint: img-dimensions }
+- { id: font-display, tier: finish, area: perf, rule: "Web fonts use font-display: swap or optional", lint: font-display }
+- { id: important, tier: finish, area: css, rule: "Avoid !important outside utilities and overrides", lint: important }
+- { id: z-index-scale, tier: finish, area: css, rule: "z-index values come from a small scale, not 9999", lint: z-index }
+- { id: line-length, tier: finish, area: type, rule: "Text containers limit line length to about 45-80 characters", lint: line-length }
+- { id: states-complete, tier: finish, area: states, rule: "Every data view has empty, loading, error and success states designed with real copy" }
+- { id: i18n-ready, tier: finish, area: content, rule: "Layouts survive 40% longer strings, RTL, and long unbroken words" }
+- { id: dark-tokens, tier: finish, area: color, rule: "If a dark theme exists, it is designed (tokens), not inverted" }
+- { id: tabular-numbers, tier: finish, area: type, rule: "Numbers in tables use tabular figures and right alignment" }
+- { id: skeletons-not-spinners, tier: finish, area: states, rule: "Content-shaped skeletons for loads over 300ms; spinners only for actions" }
+- { id: optimistic-ui, tier: finish, area: interaction, rule: "Reversible actions respond immediately and offer undo" }
+- { id: 3d-fallback, tier: floor, area: 3d, rule: "3D scenes have a text alternative and a non-WebGL fallback; essential content never lives only in a canvas", lint: canvas-alt }
+- { id: 3d-budget, tier: finish, area: 3d, rule: "3D scenes respect a performance budget (frameloop on demand for static scenes, clamped DPR, instancing for repeats)" }

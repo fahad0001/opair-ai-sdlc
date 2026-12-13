@@ -1,0 +1,14 @@
+name: central
+title: Central spec repo (several projects in one repository, the framework installed once)
+trace: { code: ["src/**", "lib/**", "app/**", "packages/**", "services/**"], tests: ["**/*.test.*", "**/*.spec.*", "**/test/**", "**/tests/**", "**/e2e/**"] }
+central: true
+notes: >
+  One spec repository serves several projects or teams. The framework (agents, skills,
+  hooks, engine) is installed once at its root; each project is a folder
+  projects/<key>/ with its own project/ settings and memory/, created with
+  `fw project new <KEY>`. Projects inherit the root's policy and profiles and can read
+  each other's items as KEY:ID. Work in a project by running fw inside its folder, with
+  --project <key>, or with FW_PROJECT=<key> (the project's workspace file sets it);
+  hooks also infer the project from the files an agent touches. Code repos link to a
+  project with `fw link <spec repo> --project <key>`. The root's own memory holds
+  shared knowledge, rules and glossary for every project.

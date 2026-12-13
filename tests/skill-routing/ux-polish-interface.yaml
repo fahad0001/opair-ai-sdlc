@@ -1,0 +1,7 @@
+skill: ux-polish-interface
+prompts:
+  - "Polish the cart page before release"
+  - "Add the missing loading and error states"
+  - "Fix spacing and focus styles"
+  - "Final UI pass on the settings page"
+  - "Make the copy and contrast better"

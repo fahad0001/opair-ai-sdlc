@@ -1,0 +1,7 @@
+skill: arch-design-requirement
+prompts:
+  - "Design REQ-SHOP-PN6T"
+  - "Does this requirement need any design?"
+  - "Map every criterion to a design element"
+  - "Prepare the requirement for G2"
+  - "Record the design for the cart summary"

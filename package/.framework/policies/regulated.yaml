@@ -1,0 +1,12 @@
+# Regulated: evidence-heavy environments (medical, automotive, finance). Pair with
+# an organisation layer (FW_ORG_POLICY) that enforces the keys your auditors care about.
+policy: 1
+mode: regulated
+extends: strict
+memory: { directEdits: deny }
+overrides: { allowed: true, requireEvidence: true, expiresDays: 7 }
+approvals: { separationOfDuties: true, humansOnly: ["*"] }
+connectors: { dryRunOnly: false }
+autonomy: { max: A1 }
+data: { blockSecretsInMemory: true, redact: ["\\b\\d{3}-\\d{2}-\\d{4}\\b"] }
+enforce: [overrides.requireEvidence, approvals.separationOfDuties, approvals.humansOnly, memory.directEdits, autonomy.max]

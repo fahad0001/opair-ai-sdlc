@@ -1,0 +1,7 @@
+skill: cond-run-autonomous
+prompts:
+  - "Run REQ-SHOP-PN6T unattended"
+  - "Let the agents build this slice on their own"
+  - "Start an autonomous run with a budget"
+  - "Continue the run after the decision was made"
+  - "Stop the run, it is stuck"

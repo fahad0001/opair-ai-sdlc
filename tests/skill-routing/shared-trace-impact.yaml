@@ -1,0 +1,7 @@
+skill: shared-trace-impact
+prompts:
+  - "Which code implements REQ-SHOP-PN6T?"
+  - "What breaks if we change the timeout decision?"
+  - "Show the traceability for the checkout feature"
+  - "Which tests went stale after the last requirement change?"
+  - "Is every criterion of this requirement tested?"

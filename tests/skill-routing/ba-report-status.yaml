@@ -1,0 +1,7 @@
+skill: ba-report-status
+prompts:
+  - "Give me a status update for the checkout feature"
+  - "What is blocked right now?"
+  - "Weekly report for the stakeholders"
+  - "Which overrides expire this week?"
+  - "How far along is the checkout work?"

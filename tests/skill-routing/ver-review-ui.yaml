@@ -1,0 +1,7 @@
+skill: ver-review-ui
+prompts:
+  - "Review the UI of the new page"
+  - "Check this screen for design problems at mobile widths"
+  - "Run the render checks on the dashboard"
+  - "Is this interface accessible enough?"
+  - "Give design findings for the checkout page"

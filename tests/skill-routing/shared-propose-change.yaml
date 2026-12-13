@@ -1,0 +1,7 @@
+skill: shared-propose-change
+prompts:
+  - "Add an error case for API timeout to REQ-SHOP-PN6T"
+  - "Create a new requirement under the checkout feature"
+  - "Set the automated test id on TC-SHOP-9QW1"
+  - "Record that this requirement has no design impact"
+  - "Link this design element to AC2 of the requirement"

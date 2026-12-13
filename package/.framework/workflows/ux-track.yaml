@@ -1,0 +1,16 @@
+version: 1
+steps:
+  - { step: build, who: ux-prototyper, what: "prototype in prototypes/<PROTO-ID>/ with the product's design system, tokens, components, lint and architecture rules; coverage relaxed", skill: ux-build-prototype }
+  - { step: claims, who: ux-prototyper, what: "screens, states (loading, empty, error), interactions and validations as CLM1..n; a helper lists routes and components", skill: ux-declare-claims }
+  - { step: prototype-ready, gate: prototype-ready, what: "build passes; accessibility, design tokens and API contract are advisory" }
+  - { step: extract, who: requirements-engineer, what: "each claim becomes criteria, flows or error cases (derives-from PROTO.CLMn) or is rejected with a reason; G1 refuses unresolved claims", skill: re-extract-claims }
+  - { step: grade, who: architect, what: "keep, refactor or rewrite per component, from rule violations, coupling, testability and design-system use", skill: arch-grade-conformance }
+  - { step: incubate, who: developer, what: "fw incubate <PROTO> --repo <component>: generated branch, provenance tags, screenshot baselines; normal gates apply", skill: dev-incubate-prototype }
+  - { step: freeze, what: "incubated components are frozen in the prototype; the next revision imports them from the product library; design changes become a new revision plus a change proposal" }
+challenges:
+  - { challenge: "prototype code does not meet product architecture", answer: "same rules from the first line; conformance grading before transfer" }
+  - { challenge: "behaviour no requirement covers", answer: "claims, extracted or rejected; G1 blocks unresolved claims" }
+  - { challenge: "prototype and product drift after incubation", answer: "freeze on incubation; later revisions build on the product library" }
+  - { challenge: "mock data drifts from the real API", answer: "mocks from the shared API contract; checked at Prototype ready" }
+  - { challenge: "designers face developer-grade gates", answer: "a lighter gate; the UX prototyper fixes violations and explains them" }
+  - { challenge: "reasons behind UX choices get lost", answer: "UX decisions recorded as decisions with scope ux" }

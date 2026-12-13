@@ -1,0 +1,21 @@
+# Project guardrails. Everything is allowed unless a layer restricts it.
+# Layers, weakest first: built-in < organisation (FW_ORG_POLICY or ~/.config/fw/policy.yaml)
+#   < federation parent < this file < team (project/teams/<team>/policy.yaml) < local (project/policy.local.yaml, gitignored)
+# A lower layer can lock keys with `enforce:`; higher layers can then only tighten them.
+# Presets to start from: .framework/policies/{open,guarded,strict,regulated}.yaml
+# Reference: docs/guardrails.md
+policy: 1
+mode: open
+# extends: guarded                   # start from a preset
+# tools:   { deny: [], ask: [] }
+# shell:   { deny: ["git push --force*"], ask: ["git push*"] }
+# paths:   { deny: ["**/*.pem"], ask: [], readonly: [] }
+# network: { allow: [] }             # empty = no limit
+# models:  { allow: [], deny: [] }   # only these models end up in agent files
+# overrides: { allowed: true, requireEvidence: true, forbid: [], expiresDays: 14 }
+# approvals: { separationOfDuties: true, humansOnly: [G5] }
+# connectors: { dryRunOnly: false, allowWrite: true }
+# roles:
+#   unknown: { tools: { deny: [write] } }   # v4 default for sessions no framework agent registered
+# autonomy: { max: A2 }
+# preferences: { learning: observe, locked: [], forbid: [] }

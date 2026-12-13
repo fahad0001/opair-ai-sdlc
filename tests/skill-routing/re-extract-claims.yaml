@@ -1,0 +1,7 @@
+skill: re-extract-claims
+prompts:
+  - "Extract requirements from PROTO-SHOP-2KDM"
+  - "Which prototype claims are not covered yet?"
+  - "Turn the designer claims into criteria"
+  - "Reject claim CLM4, it is out of scope"
+  - "Why does G1 say claims are unresolved?"

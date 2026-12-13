@@ -1,0 +1,7 @@
+skill: re-import-requirements
+prompts:
+  - "Import the requirements from our ALM export"
+  - "Bring the CSV of requirements into memory"
+  - "Map the old document IDs to the new requirement IDs"
+  - "Load requirements written in Markdown files"
+  - "Compare memory with what is in the document system"

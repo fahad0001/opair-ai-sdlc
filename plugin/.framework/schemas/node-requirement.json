@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fw/node/requirement.json",
+  "title": "requirement front-matter",
+  "description": "Front-matter of a memory item. Sections and sub-IDs are checked by the document profile; this schema documents the fields.",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "title",
+    "state",
+    "version"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9]{0,11}-(?:[A-Z][A-Z0-9]{0,15}-)?[0-9A-HJKMNP-TV-Z]{4,8}$"
+    },
+    "type": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "state": {
+      "type": "string"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "created": {
+      "type": "string"
+    },
+    "updated": {
+      "type": "string"
+    },
+    "links": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9]{0,11}-(?:[A-Z][A-Z0-9]{0,15}-)?[0-9A-HJKMNP-TV-Z]{4,8}(\\.[A-Za-z]+\\d+)?$"
+        }
+      }
+    },
+    "aliases": {
+      "type": "object"
+    },
+    "feature": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9]{0,11}-(?:[A-Z][A-Z0-9]{0,15}-)?[0-9A-HJKMNP-TV-Z]{4,8}$"
+    },
+    "owner": {
+      "type": "object",
+      "properties": {
+        "human": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "human"
+      ]
+    },
+    "priority": {
+      "enum": [
+        "P0",
+        "P1",
+        "P2",
+        "P3"
+      ]
+    },
+    "verification": {
+      "enum": [
+        "test",
+        "inspection",
+        "analysis",
+        "demonstration"
+      ]
+    },
+    "slices": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "designImpact": {
+      "type": "object",
+      "properties": {
+        "required": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "decisions": {
+          "type": "array"
+        },
+        "elements": {
+          "type": "array"
+        }
+      }
+    },
+    "level": {
+      "enum": [
+        "stakeholder",
+        "system",
+        "software",
+        "component"
+      ]
+    }
+  }
+}

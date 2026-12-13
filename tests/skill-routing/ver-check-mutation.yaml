@@ -1,0 +1,7 @@
+skill: ver-check-mutation
+prompts:
+  - "Run mutation testing on the changed code"
+  - "How strong are the tests for this slice?"
+  - "Record the mutation score"
+  - "Which mutants survived and what tests are missing?"
+  - "Is mutation testing a gate yet?"

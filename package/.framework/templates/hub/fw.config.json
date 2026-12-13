@@ -1,0 +1,41 @@
+{
+  "schema": 4,
+  "project": { "key": "PROJ", "name": "Project", "defaultArea": "CORE" },
+  "way": { "documents": "ieee", "methodology": "kanban", "team": "solo", "topology": "single-repo" },
+  "repos": [],
+  "components": {},
+  "people": {},
+  "harnesses": ["copilot"],
+  "models": {
+    "tiers": {
+      "light":    { "copilot": ["Claude Haiku 5.5 (copilot)", "GPT-6.1 Luna (copilot)"], "claude": ["haiku"], "opencode": [], "codex": [] },
+      "standard": { "copilot": ["Claude Sonnet 5.5 (copilot)", "GPT-6.1 Terra (copilot)"], "claude": ["sonnet"], "opencode": [], "codex": [] },
+      "strong":   { "copilot": ["Claude Opus 5.5 (copilot)", "GPT-6.1 Sol (copilot)"], "claude": ["opus"], "opencode": [], "codex": [] }
+    },
+    "roles": {
+      "conductor": "light", "helpers": "light",
+      "business-analyst": "standard", "requirements-engineer": "standard",
+      "developer": "standard", "ux-prototyper": "standard",
+      "architect": "strong", "verifier": "strong"
+    },
+    "policy": { "light": "required", "standard": "required", "strong": "preferred" },
+    "escalateAfterFailures": 2,
+    "contextBudget": { "developer": 4000, "verifier": 6000, "default": 3000 }
+  },
+  "gates": { "coverageMin": 85, "mutationOnChanged": { "mode": "report", "breakBelow": 70 }, "verifyLoops": 3 },
+  "evidence": {
+    "status": null,
+    "sources": [],
+    "watch": { "pollSeconds": [30, 120], "giveUpMinutes": 60, "digestMaxBytes": 2048 },
+    "notify": ["dashboard"]
+  },
+  "deliverables": {},
+  "connectors": {},
+  "embeddings": { "provider": "off", "model": null, "endpoint": null, "command": null },
+  "autonomy": { "level": "A0", "byPriority": { "P0": "A1" }, "budgets": { "attempts": 3, "minutes": 45, "credits": null }, "killSwitch": false },
+  "capabilities": { "mcp": true, "headless": true, "sdk": true, "hubCi": false, "centralGraph": false },
+  "runtime": { "defaultCli": null, "followUps": 1 },
+  "trace": { "requireTagInCommits": false },
+  "preferences": { "enabled": true, "learning": "observe" },
+  "dashboard": { "port": 4870, "host": "127.0.0.1" }
+}

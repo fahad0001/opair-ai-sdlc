@@ -1,0 +1,12 @@
+# Strict: for teams with release and change control.
+policy: 1
+mode: strict
+extends: guarded
+shell:
+  ask: ["git commit*", "npm install*", "pnpm add*", "yarn add*", "pip install*"]
+network: { allow: [] }                       # list allowed domains here to limit web access
+connectors: { dryRunOnly: false, allowWrite: true }
+overrides: { allowed: true, requireEvidence: true, expiresDays: 14, forbid: ["slices-evidence#0"] }
+approvals: { separationOfDuties: true, humansOnly: [G1, G4, G5, feature-signoff] }
+autonomy: { max: A2 }
+enforce: [overrides.requireEvidence, approvals.separationOfDuties]

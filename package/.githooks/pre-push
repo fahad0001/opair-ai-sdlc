@@ -1,0 +1,10 @@
+#!/bin/sh
+# fw managed git hook (pre-push). Finds the hub engine directly or through .fw/repo.json.
+dir=$(git rev-parse --show-toplevel)
+engine="$dir/.framework/fw.mjs"
+if [ ! -f "$engine" ] && [ -f "$dir/.fw/repo.json" ]; then
+  hub=$(node -e "const p=require('path');const j=require(p.join(process.argv[1],'.fw','repo.json'));console.log(p.resolve(process.argv[1],j.specRepo||'..'))" "$dir")
+  engine="$hub/.framework/fw.mjs"
+fi
+[ -f "$engine" ] || exit 0
+exec node "$engine" githook pre-push "$@"

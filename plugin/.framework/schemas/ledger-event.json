@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fw/ledger-event.json",
+  "title": "ledger event (one JSON line in memory/ledger/<ITEM>/<session>.jsonl)",
+  "type": "object",
+  "required": [
+    "ts",
+    "session",
+    "actor",
+    "type"
+  ],
+  "properties": {
+    "ts": {
+      "type": "string"
+    },
+    "seq": {
+      "type": "integer"
+    },
+    "session": {
+      "type": "string"
+    },
+    "actor": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "human",
+            "agent"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "harness": {
+          "type": "string"
+        }
+      }
+    },
+    "type": {
+      "type": "string",
+      "examples": [
+        "item.created",
+        "item.updated",
+        "item.transitioned",
+        "gate.checked",
+        "gate.passed",
+        "gate.failed",
+        "gate.approved",
+        "gate.attested",
+        "gate.override",
+        "evidence.added",
+        "evidence.digest",
+        "publish.done",
+        "publish.state",
+        "session.started",
+        "session.compacted",
+        "handoff",
+        "stop.refused",
+        "stop.let-through",
+        "escalation.recommended",
+        "queue.added",
+        "queue.resolved",
+        "tool.used",
+        "prompt.intent"
+      ]
+    },
+    "item": {
+      "type": "string"
+    },
+    "version": {
+      "type": "integer"
+    },
+    "tx": {
+      "type": "string"
+    },
+    "data": {
+      "type": "object"
+    }
+  }
+}

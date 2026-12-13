@@ -1,0 +1,7 @@
+skill: re-write-requirement
+prompts:
+  - "Finish REQ-SHOP-PN6T so it passes G1"
+  - "Add the error and edge cases to this requirement"
+  - "Why does G1 fail on my requirement?"
+  - "Write unhappy flows for the login requirement"
+  - "Is this requirement ready for review?"

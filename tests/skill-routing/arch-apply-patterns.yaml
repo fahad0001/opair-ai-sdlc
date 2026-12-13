@@ -1,0 +1,7 @@
+skill: arch-apply-patterns
+prompts:
+  - "Which pattern fits this plugin system?"
+  - "How should we structure the data access layer?"
+  - "Apply a pattern for these notification channels"
+  - "Is a strategy pattern overkill here?"
+  - "Design the state management for the checkout view"

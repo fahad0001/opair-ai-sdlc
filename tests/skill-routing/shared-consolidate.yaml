@@ -1,0 +1,7 @@
+skill: shared-consolidate
+prompts:
+  - "/shared-consolidate"
+  - "Merge the backend team memory into this hub"
+  - "Import the old requirement documents from the docs folder"
+  - "Find which commit this copied memory came from"
+  - "Show the conflicts of the last consolidation run"

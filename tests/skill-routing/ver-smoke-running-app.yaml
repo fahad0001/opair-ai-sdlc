@@ -1,0 +1,7 @@
+skill: ver-smoke-running-app
+prompts:
+  - "Smoke test the cart page on the running app"
+  - "Check the feature works end to end"
+  - "Record smoke evidence for G4"
+  - "Walk the happy path on the preview"
+  - "The app does not start for the smoke test"

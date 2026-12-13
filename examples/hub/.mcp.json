@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "fw": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        ".framework/fw.mjs",
+        "mcp"
+      ]
+    }
+  }
+}

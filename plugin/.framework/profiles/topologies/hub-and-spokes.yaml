@@ -1,0 +1,9 @@
+name: hub-and-spokes
+title: Hub and spokes (one spec repo, several code repos) — the v4 default for projects
+trace: { code: ["src/**", "lib/**", "app/**", "packages/**", "services/**"], tests: ["**/*.test.*", "**/*.spec.*", "**/test/**", "**/tests/**", "**/e2e/**"] }
+notes: >
+  The spec repo (hub) holds the framework, one unified memory and the prototypes. Each
+  code repo (spoke) holds only .fw/repo.json and trace tags, written by `fw link`.
+  Developers clone them side by side and open <key>.code-workspace (hub first). Code
+  changes are committed in the code repo, memory changes in the hub; the ledger records
+  which repo and commit implemented each slice.

@@ -1,0 +1,12 @@
+# Default mapping: requirements → Polarion requirement work items, linked to the
+# work item of their feature. Override per field in project/mappings/polarion/requirement.yaml.
+target: polarion.requirement
+workItemType: requirement
+fields:
+  title: "requirement.title"
+  description: "render(requirement-description.md)"
+  priority: "map(requirement.priority, {P0: must, P1: should, P2: could, P3: wont})"
+  verificationMethod: "requirement.verification"
+links:
+  - { role: refines, to: "feature.aliases.polarion" }
+required: [title, description]

@@ -1,0 +1,6 @@
+name: multi-repo
+title: Multi-repo without a spec repo (hub inside the main code repo)
+trace: { code: ["src/**", "lib/**", "app/**", "packages/**"], tests: ["**/*.test.*", "**/*.spec.*", "**/test/**", "**/tests/**"] }
+notes: >
+  The hub lives in the main code repo; the other repos link to it with `fw link`. Use
+  hub-and-spokes instead when several teams commit memory changes often.

@@ -1,487 +1,133 @@
-# ai-sdlc-framework
+# AI SDLC Framework v4
 
-> A universal, AI-assisted SDLC framework + CLI (`ai-sdlc`) that bootstraps any new project with a deterministic, multi-agent, anti-hallucination memory system.
+`@opair/ai-sdlc` on npm · [fahad0001/opair-ai-sdlc](https://github.com/fahad0001/opair-ai-sdlc) on GitHub · commands `ai-sdlc` and `fw`
 
-It scaffolds a `docs/agent-memory/` knowledge base, generates per-vendor AI rules (Copilot, Cursor, Claude, Windsurf, Cline, Aider, Continue, opencode, generic MCP), and ships a CLI that drives requirements through:
+Agents, skills, hooks, gates and one shared project memory for building software with AI coding agents, from a feature idea to accepted, traceable, verified code.
 
-```
-Draft → Planned → Processed → Implemented → Evaluated → Done
-```
+The framework is a small deterministic engine (`fw`, plain Node.js, no runtime dependencies) plus the files your coding agent reads: agent definitions, skills, instructions, prompts and hooks. Agents propose; the engine checks, records and refuses; people approve. Everything lives as Markdown and JSON Lines in git, next to your code.
 
-with file-based memory, sha256-pinned context packs, ADRs, audits, an autonomous orchestrator, and an interactive brainstorm flow.
+It works with GitHub Copilot (VS Code and CLI), Claude Code, OpenCode and Codex, with experimental hook files for Cursor and Gemini CLI. It fits any document set: IEEE by default (SRS, SDD, STD), FRS/SRS/SDD/STS, ISO 29148, V-model, lean, or your own pattern scaffolded with `fw profile new documents`, any methodology (Kanban, Scrum, Scrumban, XP, waterfall, Shape Up), a single developer or many teams, and any repository layout (a single repo, a monorepo, a spec repo with code repos, a central spec repo for several projects, federated parent and child hubs). It runs the same from an editor, an agent CLI or an agent SDK. Outside tools plug in through connectors, and every organisation can add its own guardrails without forking.
 
----
+> Status: 4.0.0. The engine, memory, gates, hooks, agents, skills and dashboard are covered by the test suite (`npm test`). Connectors for Jira, Polarion, GitHub, GitLab, Azure DevOps, Bamboo, SonarQube, Bitbucket Server and Jenkins are written against the vendors' published REST APIs and tested against mocked responses (`tests/connectors.test.mjs`), not against live servers. See [limitations](docs/limitations.md).
 
-## Table of contents
+## What you get
 
-- [Why](#why)
-- [Repo layout](#repo-layout)
-- [Requirements](#requirements)
-- [Quick start (this repo / framework dev)](#quick-start-this-repo--framework-dev)
-- [Use it in a NEW project](#use-it-in-a-new-project)
-- [The two flows: Brainstorm + Autopilot](#the-two-flows-brainstorm--autopilot)
-- [Day-to-day commands](#day-to-day-commands)
-- [Quality gates / CI](#quality-gates--ci)
-- [Troubleshooting](#troubleshooting)
-- [License](#license)
+- **One memory per project.** Features, requirements, decisions, design, tests, prototypes, findings, risks, knowledge, rules and learnings as Markdown files with front-matter, stable IDs (`REQ-CART-K7Q2`) and sub-IDs for every criterion (`REQ-CART-K7Q2.AC2`). A ledger records every approval, attestation, evidence record and gate result. A local SQLite graph index gives hybrid search (exact, full text, optional vectors) and impact queries. Writes are versioned and safe under concurrency: compare-and-set, three-way field merge, lease locks, journaled transactions, wait-die deadlock avoidance and a git merge driver. See [memory](docs/memory.md).
+- **Gates that mean something.** A requirement moves draft → specified (G1) → designed (G2) → built (G3) → verified (G4) → accepted (G5). Each gate runs real checks (criteria in Given/When/Then, a test case per criterion, tagged tests in code, CI build per slice, red-green proof, coverage and mutation score, an independent verifier verdict, sign-off pack) and needs the right person's approval. Overrides are possible, visible and expire. See [gates](docs/gates.md).
+- **Seven agent roles, four strong variants, seven helpers**, generated for each harness from one set of templates, each on the cheapest model tier that passes its gates, with escalation after repeated failures. See [agents and skills](docs/agents-and-skills.md).
+- **60 skills** in eight packs that load only when they apply, each with routing tests. See [skills](docs/skills.md).
+- **Hooks** that load a small context pack at session start, redact tokens, guard each tool call against the role's write scope and the guardrails, start the build watcher after a push, and refuse to finish while criteria are untested. See [hooks](docs/hooks.md).
+- **Evidence from CI and quality gates** comes back to the agent as a 2 KB digest after every push. See [evidence and connectors](docs/evidence-and-connectors.md).
+- **Deliverables and publishing.** Generate any document of your document set from memory; project items into trackers and ALM tools through mapping files, with a dry run by default. See [publishing](docs/publishing.md).
+- **Guardrails in layers.** Everything is allowed by default; an organisation, a federation parent, the project, a team and a person can each add limits, and lower layers can lock keys so higher ones may only tighten them. See [guardrails](docs/guardrails.md).
+- **Preferences** ("we always…", "never…") that agents learn and apply, which guardrails can lock or forbid. See [preferences](docs/preferences.md).
+- **Design kit and UX track**: visual directions, type pairings, tokens and `DESIGN.md`, a design lint, render checks, prototypes whose claims become requirements, and incubation of prototype code. See [design](docs/design.md).
+- **Autonomy levels A0 to A3** with task contracts, "prove it" receipts, leases, budgets and a kill switch. See [autonomy](docs/autonomy.md).
+- **Editor, CLI and SDK alike.** `fw run-agent <role> <ID>` runs an agent unattended through the Claude Code, Copilot, Codex or OpenCode CLI, or through their SDKs with `--sdk`; the `sdk/` folder makes the engine a library for your own pipelines; `fw mcp` serves every command as an MCP tool. Same agents, skills, hooks, gates and memory on every path; all on by default, each switchable off in config or forbidden in policy. See [CLI, SDK and MCP](docs/sdk.md).
+- **A realtime dashboard** on localhost (traceability flow, matrix, slices board, gates, quality, sync, memory map, timeline) and a self-contained snapshot export. See [dashboard](docs/dashboard.md).
+- **A plugin** for the Claude Code, Copilot and Codex plugin marketplaces, served from this repository. See [harnesses](docs/harnesses.md#plugin-and-marketplaces).
 
----
+## Quick start
 
-## Why
-
-Most "AI-in-the-SDLC" setups break down because the model has no durable, auditable memory and no enforced state machine. This framework fixes both:
-
-- **Durable file-based memory** under `docs/agent-memory/` — single source of truth, machine-indexed (`index.json`), human-indexed (`08-progress-index.md`).
-- **Anti-Hallucination Charter (AHC)** — every claim is pinned to evidence (file, command, or human input); context packs are sha256-locked and drift-checked.
-- **Multi-agent SDLC** — Init → Plan → Process → Execution → Evaluation → Finalization, each with its own prompt and PRE/POST contract.
-- **Vendor-agnostic** — the same rules render to Copilot, Cursor, Claude, Windsurf, Cline, Aider, Continue, opencode, and a generic MCP `agents.json`.
-
----
-
-## Repo layout
-
-```
-.
-├─ AGENTS.md                       # Agent Operating Contract (root)
-├─ .github/
-│  ├─ workflows/                   # CI: schema, AHC, hashes, drift, guard, sbom, msrd, release
-│  ├─ scripts/                     # Validators that power `npm run check`
-│  ├─ agents/                      # Subagent prompts (init/plan/process/execution/evaluation/finalization/...)
-│  ├─ prompts/                     # Reusable prompt fragments
-│  └─ copilot-instructions.md      # Workspace-level Copilot rules
-├─ cli/
-│  ├─ ai-sdlc/                    # The CLI (this is what users install)
-│  │  ├─ src/                      # Commands + engines (brainstorm, autopilot, ...)
-│  │  ├─ templates/
-│  │  │  ├─ framework/             # Files copied into target projects
-│  │  │  └─ stacks/                # Stack-specific overlays (next, expo, fastify, dlt+dbt, ...)
-│  │  └─ test/                     # Vitest tests
-│  └─ mcp-server/                  # stdio MCP server exposing memory as tools
-├─ docs/
-│  ├─ agent-memory/                # The canonical memory pack
-│  │  ├─ 00-project-context.md
-│  │  ├─ 01-architecture.md
-│  │  ├─ 02-requirements/R-XXXX/
-│  │  ├─ 03-plans/R-XXXX/
-│  │  ├─ 04-execution/R-XXXX/
-│  │  ├─ 05-evaluation/R-XXXX/
-│  │  ├─ 06-decisions/             # ADRs
-│  │  ├─ 07-quality-gates.md
-│  │  ├─ 08-progress-index.md
-│  │  ├─ 09-audits/
-│  │  ├─ index.json                # Machine source of truth
-│  │  ├─ index.schema.json
-│  │  ├─ index.rules.md
-│  │  └─ known-issues.md
-│  └─ agent-logs/                  # YYYY-MM-DD__R-XXXX__<agent>.md
-└─ package.json                    # npm workspace root
-```
-
----
-
-## Requirements
-
-- **Node.js ≥ 20** (LTS recommended)
-- **npm ≥ 10** (workspaces). pnpm/bun also work for consumers.
-- Optional: `git`, GitHub Actions runner for CI gates.
-- Windows, macOS, and Linux are all supported.
-
----
-
-## Quick start (this repo / framework dev)
-
-```powershell
-# 1) Install
-npm install
-
-# 2) Build the CLI (runs prebuild sync of templates/framework/)
-npm run cli:build
-
-# 3) Run the full test suite
-npm run cli:test          # vitest, ~71 tests
-
-# 4) Run all quality gates (schema, AHC, hashes, drift, guard)
-npm run check
-```
-
-If `npm run check` is green, the framework is healthy.
-
-To use the local CLI without publishing:
-
-```powershell
-node cli/ai-sdlc/dist/cli.js --help
-# or link globally:
-npm link -w @opair/ai-sdlc
-ai-sdlc --help
-```
-
----
-
-## Use it in a NEW project
-
-This is the typical consumer flow.
-
-### Pick exactly one entry point
-
-The framework supports three mutually exclusive entry points. Running more than
-one in the same directory tree creates duplicate memory packs and is
-hard-blocked (use `--force` to override):
-
-| Flow                        | When                                                                | Command                                                                  |
-| --------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| **`init`**                  | Empty/new repo, you know roughly what you're building               | `npx @opair/ai-sdlc init`                                                |
-| **`brainstorm` → `create`** | You don't yet know what to build — start from the problem statement | `ai-sdlc brainstorm` then `ai-sdlc create --from-brief project-brief.md` |
-| **`adopt`**                 | Existing repo with code; retrofit the framework                     | `npx @opair/ai-sdlc adopt --deep`                                        |
-
-### Capability categories (default = lean)
-
-`init` no longer scaffolds every agent/prompt/workflow. Instead it asks which
-**capability categories** to include and ships only those. The SDLC core (10
-agents, 8 prompts, scoped instructions) is always present. `adopt` follows the
-same capability filtering: default `diagnostics`, or use `--capabilities all`
-when you want the full catalog.
-
-| Category      | Adds                                                                           |
-| ------------- | ------------------------------------------------------------------------------ |
-| `diagnostics` | `audit`, `doctor`, `repair`, `validate`, `status` — **default**                |
-| `visibility`  | `dashboard`, `graph`, `report`                                                 |
-| `provenance`  | `context-pack`, `verify-pack`, `attest-pack`, `provenance-verify`              |
-| `security`    | `sbom-check`, `sbom-diff`, `threat-coverage` (+ `sbom.yml` workflow)           |
-| `release`     | `dora-export`, `release-notes`, `changelog`, `msrd` (+ release/msrd workflows) |
-| `memory`      | `ki`, `ingest`, `promote`, `archive`                                           |
-| `workflows`   | `adopt`, `autopilot`                                                           |
+Requirements: Node.js 22.13 or later (for the built-in SQLite; older 22.x and 20.x fall back to a JSON index), git, and one supported coding agent.
 
 ```bash
-ai-sdlc init --capabilities security,release    # at scaffold time
-ai-sdlc adopt --capabilities security,release   # brownfield with the same filter
-ai-sdlc init --capabilities all                 # everything
-ai-sdlc add security                            # add later
-ai-sdlc add sbom-check threat-coverage          # individual ids
-ai-sdlc add                                     # no args → list catalog
+mkdir shop-specs && cd shop-specs && git init
+
+# first-run wizard: asks for the project settings and your tokens, then copies the
+# managed files (agents, skills, hooks, engine) into this spec repo, the hub
+npx @opair/ai-sdlc init --harness copilot,claude
+
+# link each code repo to the hub
+cd ../shop-frontend && fw link ../shop-specs --component frontend
+
+# open shop.code-workspace (written by the wizard), then ask your agent:
+#   "Run fw status and tell me what to work on next"
 ```
 
-### Option A — `npx init` (recommended for new repos)
+`npm install -g @opair/ai-sdlc` gives you the `ai-sdlc` and `fw` commands for good; from a clone of this repository, `node package/.framework/fw.mjs init` does the same as `npx`. The install step also puts a small `fw` launcher in `~/.fw/bin` (add it to your PATH), so hooks and agents can call `fw` from any folder of the workspace. Inside a hub every `fw` and `ai-sdlc` runs the engine version that hub pinned. A step-by-step walk through the first requirement is in [getting started](docs/getting-started.md), and a worked example hub is in [examples/](examples/README.md).
 
-```bash
-# inside an empty (or existing) project directory
-npx @opair/ai-sdlc init
-```
-
-`init` is interactive. It will:
-
-1. Ask for project metadata (name, kind, stack, vendors).
-2. Ask which **capability categories** to include (default: `diagnostics`).
-3. Scaffold `docs/agent-memory/`, `AGENTS.md`, `.github/agents/`, prompts,
-   scripts, workflows — filtered to the selected categories.
-4. Emit per-vendor AI rule files (Copilot, Cursor, Claude, Windsurf, Cline,
-   Aider, Continue, opencode, MCP).
-5. Stamp `bootstrap.lock` so future commands know the project is initialized.
-
-### Option B — Adopt an existing repo
-
-```bash
-npx @opair/ai-sdlc adopt
-npx @opair/ai-sdlc adopt --deep
-npx @opair/ai-sdlc adopt --capabilities all
-```
-
-`adopt` inspects what already exists (PRs, issues, ADRs, READMEs) and proposes
-requirements + ADRs to import without overwriting your code.
-
-### Included skills
-
-Scaffolded projects include reusable skills under `.github/skills/` for PR
-review, e2e test writing, UI/UX (`proto`, `validation`, `guide`, `all`),
-presentations, AHC evidence handling, and memory transforms such as Obsidian,
-Mermaid, Graphviz/DOT, dashboards, and reports.
-
-Each skill is an automation-first pack with `SKILL.md`, `skill.json`,
-`references/`, and `scripts/`. `SKILL.md` stays concise for agent use,
-`skill.json` is the fast lookup layer, and `references/` holds durable
-operational guidance.
-
-Agent memory also ships folder-level `index.json` files. Run
-`npm run build:memory-indexes` after memory-tree changes and
-`npm run validate:memory-indexes` to confirm the machine-readable lookup layer is
-fresh.
-
-### Option C — Brainstorm first, then create
-
-If you don't yet know what you're building, work in a **fresh empty
-directory** (`brainstorm` refuses to run inside an existing framework root).
-You have two modes:
-
-**C1. Interactive wizard** — quick, structured, runs locally:
-
-```bash
-mkdir my-thing && cd my-thing
-npx @opair/ai-sdlc brainstorm
-# → writes project-brief.{md,json} here
-
-npx @opair/ai-sdlc create --from-brief project-brief.md
-# → scaffolds the project under ./<project-name>/
-# → moves the brief into <project-name>/docs/agent-memory/00-brief.md
-# → cleans up project-brief.{md,json} from the parent
-```
-
-Inside the wizard only `title` and `problem statement` are required —
-press `Esc` (or empty-Enter) on any other prompt to skip that field
-instead of aborting the session.
-
-**C2. AI-assisted dialog** — richer back-and-forth via your AI assistant
-(Copilot, Claude Code, Cursor, opencode, Continue, Aider, …):
-
-```bash
-mkdir my-thing && cd my-thing
-npx @opair/ai-sdlc brainstorm --ai
-# → writes brainstorm.prompt.md + project-brief.template.json
-```
-
-Open `brainstorm.prompt.md` inside your AI assistant. The agent **dialogs**
-with you — one focused question at a time, no invention, surfacing tradeoffs
-— until you confirm and it writes the final `project-brief.md` +
-`project-brief.json`. Then:
-
-```bash
-npx @opair/ai-sdlc create --from-brief project-brief.md
-```
-
-After `create` finishes, `cd <project-name>` — that is your framework root.
-Brainstorm + create are resumable (`ai-sdlc brainstorm --resume project-brief.json`).
-
-### After init — pick a stack overlay
-
-```bash
-npx @opair/ai-sdlc init --stack next-app-router-ts
-# stacks shipped today:
-#   next-app-router-ts, expo-router, node-fastify-ts, node-commander-ts,
-#   tsup-changesets-ts, turborepo-pnpm, docusaurus-ts, terraform-cdktf-ts,
-#   tauri-ts, playwright-ts, python-dlt-dbt, python-langgraph, generic
-```
-
----
-
-## The two flows: Brainstorm + Autopilot
-
-### Brainstorm (human-in-the-loop intake)
-
-```bash
-ai-sdlc brainstorm                       # interactive
-ai-sdlc brainstorm --out my-brief.md     # custom output
-ai-sdlc brainstorm --resume my-brief.json
-```
-
-Outputs are AHC-compliant — every answer is recorded with `evidence.kind=human`. The classifier surfaces stack/kind recommendations with a confidence score (no fake authority).
-
-### Autopilot (autonomous SDLC orchestrator)
-
-Runs requirements through every stage, in parallel where dependencies allow.
-
-```bash
-# Dry-run all Draft requirements through the full pipeline:
-ai-sdlc autopilot --dry-run
-
-# Real run for one requirement (3 parallel, 60-min budget):
-ai-sdlc autopilot --requirement R-0007 --max-parallel 3 --budget-minutes 60
-
-# Run everything, stop on first failure:
-ai-sdlc autopilot --requirement all --stop-on-fail
-```
-
-By default autopilot runs in **simulated mode** — it advances state machines, appends events to `index.json.events[]`, and writes log stubs you (or an LLM) can fill in.
-
-To plug in a real LLM/agent runner, set:
-
-```powershell
-$env:AGENT_MEM_RUNNER = "my-agent-runner.exe"
-ai-sdlc autopilot --requirement R-0007
-```
-
-The runner is invoked as `<runner> <agentId> <requirementId> <cwd>`. Exit code 0 = success.
-
----
-
-## Day-to-day commands
+## Repository layout
 
 ```text
-ai-sdlc init                       # scaffold a project
-ai-sdlc brainstorm                 # interactive intake → project-brief.{md,json}
-ai-sdlc create [--from-brief ...]  # create R-XXXX requirement folder + meta
-ai-sdlc adopt [--deep]             # import an existing project
-ai-sdlc autopilot [...]            # autonomous SDLC orchestrator
-
-ai-sdlc status                     # quick state of all requirements
-ai-sdlc doctor [--json]            # health check (memory layout, AHC overlays, AI surfaces, CI)
-ai-sdlc validate                   # validate index.json + AHC
-ai-sdlc repair                     # safe self-heal of common drift
-ai-sdlc audit [--fix]              # write a dated audit report; --fix creates skeletons
-
-ai-sdlc new requirement            # template-driven requirement scaffold
-ai-sdlc promote   <R-XXXX> <stage>
-ai-sdlc archive   <R-XXXX>
-ai-sdlc migrate-schema             # bump index.json schema
-
-ai-sdlc claim     <R-XXXX> <agent> # take an exclusive lock
-ai-sdlc release   <R-XXXX>         # drop the lock
-
-ai-sdlc ki list|add|resolve        # known-issues.md helpers
-ai-sdlc adr new "<title>"          # ADR scaffold
-ai-sdlc events                     # recent events from index.json
-
-ai-sdlc graph         [--format mermaid|dot] [--include-adrs] [--out FILE]
-ai-sdlc context-pack  [--requirement R-XXXX] [--exclude-bodies] [--pretty] [--out FILE]
-ai-sdlc verify-pack   <pack.jsonl>     # detect drift vs on-disk memory
-ai-sdlc changelog     [--window-days 30] [--group-by status|tag|none] [--format md|json]
-ai-sdlc release-notes [--from <tag>] [--to HEAD]
-ai-sdlc msrd          # Memory-State Readiness Document
-ai-sdlc report        # roll-up report
-ai-sdlc dashboard     # render dashboard.html
-
-ai-sdlc attest-pack   # produce signed attestation bundle
-ai-sdlc verify-attest # verify a bundle
-ai-sdlc sbom-check    # CycloneDX/SPDX SBOM gate
-ai-sdlc sbom-diff     # diff two SBOMs
-ai-sdlc threat-coverage    # threat model coverage gate
-ai-sdlc provenance-verify  # SLSA provenance check
-ai-sdlc dora-export        # export DORA metrics
-
-ai-sdlc mcp [--writable]   # serve the memory as a stdio MCP server
+opair-ai-sdlc/
+  package/                  exactly what `fw install` copies into a hub (the managed files)
+    .framework/             the engine and its data
+      fw.mjs                entry point
+      commands/index.mjs    the command table (docs/cli.md is generated from it)
+      lib/                  memory store, ledger, index, gates, hooks, policy, evidence, projections, connectors, ...
+      workflows/            delivery, routing (next step and skill), autonomy, UX track, evidence, consolidation
+      schemas/              JSON schemas for items, ledger events, repo links, the lock and the config
+      profiles/             documents, methodologies, teams, topologies
+      policies/             guardrail presets: open, guarded, strict, regulated
+      mappings/             projection mappings for Polarion, Jira, Azure DevOps, GitHub, GitLab
+      templates/            agents, prompts, item templates, projection templates, hub skeleton
+      design/               design knowledge base, lint, tokens, render checks
+      dashboard/            realtime dashboard server and UI
+      adapters/             harness adapters (OpenCode plugin)
+      sdk/                  the engine as a library; Claude Agent, Copilot, Codex and OpenCode SDK adapters (index.d.ts typed)
+      launcher/             the PATH launcher
+    .github/                Copilot: agents, skills, instructions, prompts, hooks (agents, prompts and hooks are generated)
+    .claude/ .opencode/ .codex/   other harnesses (generated)
+    .githooks/              pre-commit, commit-msg, pre-push
+    AGENTS.md  CLAUDE.md    entry instructions for every agent
+  plugin/                   the marketplace plugin (generated by npm run build)
+  .claude-plugin/  .github/plugin/  .agents/plugins/   marketplace manifests
+  launcher/                 fw and fw.cmd for running the engine from a clone
+  examples/                 a worked hub, two code repos, example policies, a profile, a connector and SDK scripts
+  docs/                     this documentation
+  scripts/                  build, check, docs and example generators, skill sources
+  tests/                    store, v4 and package tests; skill-routing prompts
 ```
 
-Run any command with `--help` for full options.
+In a project, the spec repo becomes the **hub**:
 
----
+```text
+shop-specs/                 hub
+  .framework/ .github/ .claude/ ...   managed: written by fw install and fw upgrade, pinned in .framework/framework.lock
+  project/                  owned: fw.config.json, policy.yaml, overlays/, mappings/, profiles/, connectors/, teams/
+  memory/spec/              owned: features, requirements, decisions, design, tests, prototypes, findings, risks, iterations
+  memory/knowledge/         owned: project and per-component knowledge, rules, learnings, preferences
+  memory/ledger/            owned, written by fw only: one JSONL file per item per session
+  prototypes/               owned: prototype workspaces
+  .fw-cache/                not committed: graph index, locks, transactions, sessions, evidence digests, generated output
+  .env                      not committed: personal tokens
+  shop.code-workspace       opens the hub and every code repo together
+shop-frontend/              code repo (spoke): code, tests tagged with criterion IDs, .fw/repo.json
+```
 
-## Quality gates / CI
+The hub can also be the code repository itself (a single repo or a monorepo), or a **central spec repo** that holds several projects under `projects/<key>/` with the framework installed once (`fw init --topology central`, then `fw project new <KEY>`). See [topologies](docs/ways-of-working.md#topologies-where-the-framework-lives).
 
-Run locally:
+## Documentation
+
+| Start here | Reference | How it works |
+| --- | --- | --- |
+| [Concepts](docs/concepts.md) | [Command reference](docs/cli.md) | [Architecture](docs/architecture.md) |
+| [Getting started](docs/getting-started.md) | [Configuration](docs/configuration.md) | [Memory](docs/memory.md) |
+| [Ways of working](docs/ways-of-working.md) | [Skills](docs/skills.md) | [Gates](docs/gates.md) |
+| [Harnesses and plugin](docs/harnesses.md) | [Guardrails](docs/guardrails.md) | [Hooks](docs/hooks.md) |
+| [Examples](examples/README.md) | [Preferences](docs/preferences.md) | [Agents and skills](docs/agents-and-skills.md) |
+| [Upgrading](docs/upgrading.md) | [Evidence and connectors](docs/evidence-and-connectors.md) | [Autonomy](docs/autonomy.md) |
+| [Limitations](docs/limitations.md) | [Publishing](docs/publishing.md) | [Design and UX](docs/design.md) |
+| [FAQ and troubleshooting](docs/troubleshooting.md) | [Dashboard](docs/dashboard.md) | [Security model](docs/security-model.md) |
+| [CLI, SDK and MCP](docs/sdk.md) | | [Decision records](docs/adr/README.md) |
+
+## Development
 
 ```bash
-npm run check
+npm run build    # regenerate package/ harness files, plugin/ and the marketplace manifests
+npm run docs     # regenerate docs/cli.md and docs/skills.md
+npm run check    # versions, skills, routing, parse every YAML/JSON, privacy sweep
+npm test         # store, v4 and package tests
+node scripts/make-example.mjs   # regenerate examples/
 ```
 
-This runs (in order):
+See [CONTRIBUTING.md](CONTRIBUTING.md). Security issues: [SECURITY.md](SECURITY.md).
 
-1. `validate:schema` — JSON-schema validation of `index.json`
-2. `lint:ahc` — Anti-Hallucination Charter linter (no claim without evidence)
-3. `verify:hashes` — sha256 pins for memory artifacts
-4. `ci:drift` — workflow ↔ package.json ↔ `index.profiles.commands` drift detector
-5. `guard` — final policy guard (status transitions, log naming, traceability)
+## History
 
-In GitHub Actions, scaffolded projects get workflows under `.github/workflows/`:
-
-- `ci.yml` — runs `npm run check` on every PR
-- `release.yml` — gated on Done requirements + verify-pack
-- `sbom.yml` — emits and diffs SBOMs
-- `msrd.yml` — produces the Memory-State Readiness Document on tag
-
----
-
-## MCP server (read-only & writable)
-
-Expose the memory as tools for any MCP-compatible client (Copilot, Claude Desktop, Cursor, etc.):
-
-```bash
-# read-only (default — safe)
-node cli/mcp-server/dist/server.js --cwd /path/to/project
-
-# writable (mutating tools enabled)
-node cli/mcp-server/dist/server.js --cwd /path/to/project --writable
-```
-
-Tools exposed:
-
-- Read-only: `am.status`, `am.list_requirements`, `am.context_pack`, `am.graph`
-- Writable (only with `--writable`): `am.create_requirement`, `am.update_status`, `am.append_event`, `am.ki_add`, `am.create_adr`
-
-Build the server:
-
-```bash
-npm --prefix cli/mcp-server run build
-```
-
----
-
-### Consuming via npx (no install)
-
-```bash
-npx @opair/ai-sdlc@latest init
-```
-
-### Consuming via global install
-
-```bash
-npm i -g @opair/ai-sdlc
-ai-sdlc --help
-```
-
-### Consuming via npm link (during framework dev)
-
-```bash
-git clone <this repo>
-cd new
-npm install
-npm run cli:build
-npm link -w @opair/ai-sdlc
-ai-sdlc --version
-```
-
-### Container deployment (CI / sandboxed runners)
-
-```dockerfile
-FROM node:20-alpine
-RUN npm i -g @opair/ai-sdlc
-WORKDIR /work
-ENTRYPOINT ["ai-sdlc"]
-```
-
-```bash
-docker run --rm -v "$PWD:/work" ai-sdlc-runner doctor --json
-```
-
-### 2. Smoke-test the tarball locally
-
-Verify what npm will actually ship before pushing:
-
-```powershell
-cd cli/ai-sdlc
-npm pack
-tar -tf @opair-ai-sdlc-*.tgz | Select-String -Pattern "templates/|dist/|README"
-# expect: dist/cli.js, dist/index.js, templates/framework/**, templates/stacks/**, README.md
-```
-
-Install and run from the tarball in a scratch dir:
-
-```powershell
-mkdir $env:TEMP\am-smoke; cd $env:TEMP\am-smoke
-npm init -y | Out-Null
-npm i (Resolve-Path "$PSScriptRoot\..\..\new\cli\ai-sdlc\@opair-ai-sdlc-*.tgz")
-npx @opair/ai-sdlc --version
-npx @opair/ai-sdlc doctor --json
-npx @opair/ai-sdlc init                # walk through scaffold
-```
-
-If the scaffold lands correctly, the tarball is good.
-
-## Troubleshooting
-
-| Symptom                                         | Fix                                                                                                                                                      |
-| ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run check` fails on `verify:hashes`        | Run `npm run rebuild:hashes` after intentional memory edits, then re-commit.                                                                             |
-| `ci:drift` reports drift                        | Either add the missing script to `package.json` or update `index.profiles.commands`.                                                                     |
-| `ai-sdlc doctor` warns about missing AI surface | Re-run `ai-sdlc init` or scaffold the specific vendor file manually.                                                                                     |
-| `bun add -g opencode-ai` exits 1                | External bun bug on Windows — use `npx opencode-ai@latest` or `npm i -g opencode-ai` instead. See `docs/agent-memory/known-issues.md` (KI-0001 WONTFIX). |
-| Autopilot does nothing useful                   | Set `AGENT_MEM_RUNNER` to a real agent runner; without it, autopilot only writes log stubs.                                                              |
-| MCP write tools are missing                     | Pass `--writable` to `cli/mcp-server` and trust the client.                                                                                              |
-
-For full diagnostics:
-
-```bash
-ai-sdlc doctor --json
-```
-
----
+Version 4.0.0 replaces the 0.1.0 alpha line of `@opair/ai-sdlc` (the TypeScript `ai-sdlc` CLI with `docs/agent-memory/`). That line stays in the git history at the tag `legacy-0.1.0-alpha.5` and on npm as `0.1.0-alpha.4`; [CHANGELOG.md](CHANGELOG.md) lists what it had that 4.0.0 does not.
 
 ## License
 
-MIT. See individual package manifests for details.
+MIT. See [LICENSE](LICENSE); bundled third-party software and acknowledgements are in [NOTICE](NOTICE).

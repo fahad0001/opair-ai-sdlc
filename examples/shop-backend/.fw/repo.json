@@ -1,0 +1,11 @@
+{
+  "project": "SHOP",
+  "component": "backend",
+  "specRepo": "../hub",
+  "commands": {
+    "test": "npm test",
+    "lint": "npm run lint",
+    "typecheck": "npm run typecheck"
+  },
+  "evidence": {}
+}

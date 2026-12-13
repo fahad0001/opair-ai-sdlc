@@ -1,33 +1,75 @@
 {
-  "name": "ai-sdlc-framework",
-  "version": "0.1.0-alpha.5",
-  "private": true,
-  "description": "Multi-agent SDLC framework + ai-sdlc CLI (npm workspace root).",
-  "type": "module",
-  "workspaces": [
-    "cli/*"
+  "name": "@opair/ai-sdlc",
+  "version": "4.0.0",
+  "description": "AI SDLC Framework v4: agents, skills, hooks, gates and one shared project memory for spec-driven delivery with AI coding agents, from an editor, an agent CLI or an agent SDK.",
+  "license": "MIT",
+  "author": "Hafiz Fahad Siddique",
+  "homepage": "https://github.com/fahad0001/opair-ai-sdlc#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fahad0001/opair-ai-sdlc.git"
+  },
+  "bugs": {
+    "url": "https://github.com/fahad0001/opair-ai-sdlc/issues"
+  },
+  "keywords": [
+    "sdlc",
+    "ai-agents",
+    "requirements",
+    "traceability",
+    "memory",
+    "skills",
+    "hooks",
+    "gates",
+    "guardrails",
+    "spec-driven",
+    "copilot",
+    "claude-code",
+    "codex",
+    "opencode",
+    "mcp"
   ],
-  "scripts": {
-    "validate:schema": "node .github/scripts/agent-memory-validate-schema.mjs",
-    "lint:ahc": "node .github/scripts/agent-memory-evidence-check.mjs",
-    "validate:skills": "node .github/scripts/skill-guard.mjs",
-    "build:memory-indexes": "node .github/scripts/agent-memory-build-folder-indexes.mjs",
-    "validate:memory-indexes": "node .github/scripts/agent-memory-build-folder-indexes.mjs --check",
-    "verify:hashes": "node .github/scripts/agent-memory-hash-check.mjs",
-    "rebuild:hashes": "node .github/scripts/agent-memory-hash-check.mjs --rebuild",
-    "inject:ahc": "node .github/scripts/agent-memory-inject-ahc-block.mjs",
-    "guard": "node .github/scripts/agent-memory-guard.mjs",
-    "ci:drift": "node .github/scripts/agent-memory-ci-drift.mjs",
-    "check": "npm run validate:schema && npm run lint:ahc && npm run validate:skills && npm run validate:memory-indexes && npm run verify:hashes && npm run ci:drift && npm run guard",
-    "cli:build": "npm run build -w @opair/ai-sdlc",
-    "cli:test": "npm run test -w @opair/ai-sdlc",
-    "cli:dev": "npm run dev -w @opair/ai-sdlc"
-  },
-  "devDependencies": {
-    "ajv": "^8.17.1",
-    "ajv-formats": "^3.0.1"
-  },
+  "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=22.13"
+  },
+  "bin": {
+    "ai-sdlc": "package/.framework/launcher/fw.cjs",
+    "fw": "package/.framework/launcher/fw.cjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./package/.framework/sdk/index.d.ts",
+      "default": "./package/.framework/sdk/index.mjs"
+    },
+    "./sdk": {
+      "types": "./package/.framework/sdk/index.d.ts",
+      "default": "./package/.framework/sdk/index.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./package/.framework/sdk/index.d.ts",
+  "files": [
+    "package/",
+    "plugin/",
+    "launcher/",
+    ".claude-plugin/",
+    ".github/plugin/",
+    ".agents/plugins/",
+    "docs/",
+    "examples/",
+    "NOTICE",
+    "CHANGELOG.md",
+    "SECURITY.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test --test-force-exit --test-timeout=600000 tests/*.test.mjs",
+    "check": "node scripts/check-package.mjs",
+    "docs": "node scripts/gen-docs.mjs",
+    "example": "node scripts/make-example.mjs"
   }
 }

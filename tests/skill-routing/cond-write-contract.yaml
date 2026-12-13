@@ -1,0 +1,7 @@
+skill: cond-write-contract
+prompts:
+  - "Write the contract for this run"
+  - "What must be true for this slice to be done?"
+  - "Define the verify commands and budget"
+  - "Which decisions are reserved for people here?"
+  - "Prepare the task contract before delegating"

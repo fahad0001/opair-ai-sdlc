@@ -1,0 +1,19 @@
+name: multi-team
+title: Several teams sharing a product
+roles: [owner, product-manager, product-owner, architect, tech-lead, developer, tester, designer, release-manager]
+approvals:
+  feature-ready: { roles: [product-owner, product-manager], count: 1 }
+  G1: { roles: [owner], count: 1 }
+  G2: { roles: [architect, tech-lead], count: 1 }
+  G4: { roles: [owner], count: 1 }
+  G5: { roles: [owner, product-owner], count: 1 }
+  decision-ready: { roles: [architect], count: 1 }
+separationOfDuties: true
+ownership:
+  # Items carry `team:` or a component whose team is set in components.<name>.team.
+  # Approvals then count only from members of the owning team (people.<name>.teams).
+  crossTeamChanges: owner-approval
+autonomy: { formations: [solo, pair, squad, swarm] }
+notes: >
+  Each team can add its own guardrail layer in project/teams/<team>/policy.yaml and its
+  own preferences in memory/knowledge/preferences/teams/<team>/.

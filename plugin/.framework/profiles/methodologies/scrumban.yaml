@@ -1,0 +1,42 @@
+name: scrumban
+title: Scrumban (flow with a planning cadence)
+board:
+  columns: [draft, specified, designed, built, verified, accepted]
+  wip: { designed: 5, built: 4 }
+cadence: { planning: on-demand, review: biweekly, retrospective: biweekly }
+metrics: [cycle-time, throughput, wip-age]
+roles: [owner, developer]
+practices:
+  - Plan when the specified column runs low; WIP limits keep flow.
+adds:
+  types:
+    iteration:
+      prefix: ITR
+      dir: spec/iterations
+      title: Iteration (sprint, cycle)
+      lifecycle: iteration
+      fields:
+        start: { type: string }
+        end: { type: string }
+        capacity: { type: number }
+        goal: { type: string }
+      sections:
+        - { name: Goal, required: true }
+        - { name: Scope, hint: "The requirements (and slices) committed for this iteration" }
+        - { name: Review notes }
+        - { name: Retrospective }
+      links:
+        relates-to: {}
+  lifecycles:
+    iteration:
+      initial: planned
+      states: [planned, active, review, closed]
+      transitions:
+        - { from: planned, to: active, gate: iteration-start }
+        - { from: active, to: review }
+        - { from: review, to: closed }
+  gates:
+    iteration-start:
+      title: Iteration planned
+      checks:
+        - { kind: sections, require: [Goal, Scope] }

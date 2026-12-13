@@ -1,0 +1,32 @@
+name: release
+# Publishes @opair/ai-sdlc to npm when a version tag is pushed (git tag v4.0.0 &&
+# git push origin v4.0.0). Needs an npm automation token in the repository secret
+# NPM_TOKEN; without it the publish step fails and nothing is published.
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+  id-token: write   # npm provenance
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+      - run: git config --global user.email ci@example.com && git config --global user.name ci
+      - name: the tag matches package.json
+        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - run: npm run build
+      - run: npm run docs
+      - name: generated files are up to date
+        run: git diff --exit-code
+      - run: npm run check
+      - run: npm test
+      - run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

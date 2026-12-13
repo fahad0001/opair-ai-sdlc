@@ -1,0 +1,7 @@
+skill: arch-grade-conformance
+prompts:
+  - "Grade the components of PROTO-SHOP-2KDM"
+  - "Which prototype parts can we keep?"
+  - "Is the prototype code good enough for the product?"
+  - "Prepare the conformance grades for incubation"
+  - "Should the chart component be rewritten?"

@@ -1,0 +1,11 @@
+name: solo
+title: Solo (one person holds every role)
+roles: [owner]
+everyoneHas: [owner, product-owner, architect, developer, tester, designer, release-manager]
+# The owner still approves each gate (v4: approve, or override with a record);
+# self-approval is allowed because there is no second person.
+separationOfDuties: false
+autonomy: { formations: [solo, pair, squad] }
+notes: >
+  One person owns every role. The verifier agent still runs in a fresh context, so
+  "done" stays evidence-based without a second human.

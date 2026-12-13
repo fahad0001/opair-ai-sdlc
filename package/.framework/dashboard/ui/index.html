@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="fw-token" content="__FW_TOKEN__">
+<title>fw dashboard</title>
+<link rel="stylesheet" href="styles.css">
+<script src="vendor/cytoscape.min.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='26' rx='12' ry='4' fill='%23596673'/%3E%3Cellipse cx='16' cy='18' rx='9' ry='3.6' fill='%237b8794'/%3E%3Cellipse cx='16' cy='11' rx='6' ry='3' fill='%239aa5b1'/%3E%3Cellipse cx='16' cy='5.5' rx='3.5' ry='2.2' fill='%233a6ff7'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="brand"><svg aria-hidden="true" viewBox="0 0 32 32" width="22" height="22"><ellipse cx="16" cy="26" rx="12" ry="4" fill="currentColor" opacity=".55"/><ellipse cx="16" cy="18" rx="9" ry="3.6" fill="currentColor" opacity=".7"/><ellipse cx="16" cy="11" rx="6" ry="3" fill="currentColor" opacity=".85"/><ellipse cx="16" cy="5.5" rx="3.5" ry="2.2" fill="var(--accent)"/></svg><span id="project">fw</span><span class="way" id="way"></span></div>
+  <form class="search" role="search" id="searchForm"><label class="sr" for="q">Search memory</label><input id="q" type="search" placeholder="Search items (press /)" autocomplete="off"></form>
+  <div class="live" id="live" role="status" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="liveText">connecting…</span></div>
+  <button class="icon" id="theme" type="button" aria-label="Toggle colour theme" title="Toggle colour theme"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+</header>
+<nav class="side" aria-label="Views">
+  <a href="#overview" data-view="overview">Overview</a>
+  <a href="#map" data-view="map">Project map</a>
+  <a href="#graph" data-view="graph">Memory graph</a>
+  <a href="#flow" data-view="flow">Traceability flow</a>
+  <a href="#matrix" data-view="matrix">Traceability matrix</a>
+  <a href="#slices" data-view="slices">Slices board</a>
+  <a href="#gates" data-view="gates">Gates &amp; overrides</a>
+  <a href="#quality" data-view="quality">Quality</a>
+  <a href="#sync" data-view="sync">Deliverable sync</a>
+  <a href="#impact" data-view="impact">Impact</a>
+  <a href="#baselines" data-view="baselines">Baselines</a>
+  <a href="#structure" data-view="structure">Memory structure</a>
+  <a href="#timeline" data-view="timeline">Timeline</a>
+  <a href="#consolidation" data-view="consolidation">Consolidation</a>
+  <a href="#health" data-view="health">Framework health</a>
+  <a href="#models" data-view="models">Models &amp; cost</a>
+  <a href="#items" data-view="items">Items</a>
+  <a href="#runs" data-view="runs">Runs</a>
+  <a href="#decisions" data-view="decisions">Decisions <span class="badge" id="decCount" hidden></span></a>
+  <a href="#activity" data-view="activity">Activity</a>
+  <a href="#sessions" data-view="sessions">Sessions &amp; locks</a>
+  <a href="#prefs" data-view="prefs">Preferences</a>
+  <a href="#docs" data-view="docs">Documents</a>
+  <a href="#design" data-view="design">Design</a>
+  <a href="#policy" data-view="policy">Guardrails</a>
+  <a href="#federation" data-view="federation">Projects</a>
+</nav>
+<main id="main" tabindex="-1"></main>
+<aside class="drawer" id="drawer" aria-label="Item details" hidden>
+  <div class="drawer-head"><h2 id="drawerTitle">Item</h2><button class="icon" id="drawerClose" type="button" aria-label="Close details">✕</button></div>
+  <div id="drawerBody"></div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+skill: shared-publish
+prompts:
+  - "/shared-publish polarion-requirements"
+  - "Publish the stories for the checkout feature to the tracker"
+  - "Push the test specification to the ALM as drafts"
+  - "What would a publish change right now?"
+  - "Pull back the review states from the document system"

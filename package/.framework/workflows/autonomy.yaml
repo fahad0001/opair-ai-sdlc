@@ -1,0 +1,35 @@
+# Autonomy levels and the provisions that make unattended runs safe. The level
+# is set per project and per priority (autonomy.level, autonomy.byPriority);
+# a policy layer can cap it (autonomy.max).
+version: 1
+levels:
+  A0: { name: Assist, unattended: nothing, human: "drives every step in chat" }
+  A1: { name: Propose, unattended: "drafting spec, design and tests on branches", human: "reviews pull requests, approves every gate" }
+  A2: { name: Execute, unattended: "build and verify loops up to the gate, with retries", human: "approves Specified, Designed and Accepted; handles escalations" }
+  A3: { name: Deliver, unattended: "everything except final acceptance", human: "signs off and audits a sample" }
+defaults: { level: A0, byPriority: { P0: A1 } }
+provisions:
+  - "No mid-step questions: an agent that needs a decision records 'blocked: needs decision' (fw run block) and the run moves on."
+  - "Idempotent, resumable steps: each step has an ID, an input hash and an output; a rerun skips completed steps; a lease per requirement or area stops two runs colliding (fw lease)."
+  - "The pull request is the unit of change: runs work on a branch, never push to the main branch, and carry the fw pr-summary block."
+  - "Safe outputs: agents propose; the engine applies only allowed change types; publishing only through fw publish after approval."
+  - "Budgets and a kill switch: attempts, minutes and credits per run; three verify loops before escalating; fw kill on stops all automation."
+  - "Approval queue: decisions waiting for a person appear in fw queue and the dashboard inbox; expired items escalate, never auto-approve."
+  - "Reproducibility: framework version, role, tier and model recorded with every run."
+  - "Event triggers: a changed external item, an opened pull request, a failed build or a schedule map to a defined agent task; until a runner exists the conductor shows them at session start."
+  - "Least privilege: read-only tokens for CI and quality systems; secrets never enter memory or model context."
+proveIt:
+  rule: "Done is a passing receipt, not a claim."
+  loop:
+    - "write or confirm the contract (acceptance, verify commands, scope, budget, human decisions)"
+    - "make the smallest change that could satisfy the failing criterion"
+    - "fw verify <ID> runs the verify commands and writes a signed receipt (HMAC) with the output"
+    - "if it fails, feed the failing output into the next attempt; stop when attempts or minutes run out, or the same failure repeats with no new change"
+  protected: "During a run the builder cannot edit acceptance tests or the verifier's files (hash-checked)."
+  stopHook: "The stop hook refuses to end a turn while the active run has no passing receipt and budget remains."
+formations:
+  solo: "one agent, trivial changes"
+  pair: "builder plus a fresh-context verifier"
+  squad: "conductor, read-only researchers, one builder, verifier"
+  swarm: "conductor plus one squad per slice, each slice leased to one builder"
+headless: "capabilities.headless switches on fw run-agent (claude -p, codex exec, opencode run, copilot -p by default; configurable)."

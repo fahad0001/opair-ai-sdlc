@@ -1,0 +1,6 @@
+target: github.issue
+fields:
+  title: "render(story-summary.md)"
+  body: "render(requirement-description.md)"
+  labels: "requirement.priority"
+required: [title, body]

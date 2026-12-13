@@ -1,0 +1,4 @@
+# Open: the framework's defaults and nothing more. Everything is allowed except
+# what the framework itself protects (managed files, the ledger, .env, printing tokens).
+policy: 1
+mode: open

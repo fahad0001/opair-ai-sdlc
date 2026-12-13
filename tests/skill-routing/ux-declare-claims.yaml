@@ -1,0 +1,7 @@
+skill: ux-declare-claims
+prompts:
+  - "Declare the claims for PROTO-SHOP-2KDM"
+  - "List what the prototype does as claims"
+  - "Which screens have no claims yet?"
+  - "Add claims for the error states"
+  - "Prepare the prototype for requirement extraction"

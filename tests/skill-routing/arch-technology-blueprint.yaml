@@ -1,0 +1,7 @@
+skill: arch-technology-blueprint
+prompts:
+  - "Document the frontend technology stack"
+  - "Should we use a charting library or draw SVG?"
+  - "Write the blueprint for the new computation service"
+  - "Which database fits this component?"
+  - "Record our stack choices"

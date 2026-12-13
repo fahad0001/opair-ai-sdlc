@@ -1,0 +1,7 @@
+skill: dev-fix-from-digest
+prompts:
+  - "The build failed, fix it"
+  - "Coverage on new code is below the floor"
+  - "Fix the finding the verifier raised"
+  - "What does this build digest mean?"
+  - "The pipeline is red after my push"

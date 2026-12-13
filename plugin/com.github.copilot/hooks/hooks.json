@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "type": "command",
+        "command": "fw hook session-start --harness copilot",
+        "bash": "fw hook session-start --harness copilot",
+        "powershell": "fw hook session-start --harness copilot",
+        "cwd": ".",
+        "timeoutSec": 20
+      }
+    ],
+    "userPromptTransformed": [
+      {
+        "type": "command",
+        "command": "fw hook prompt --harness copilot",
+        "bash": "fw hook prompt --harness copilot",
+        "powershell": "fw hook prompt --harness copilot",
+        "cwd": ".",
+        "timeoutSec": 5
+      }
+    ],
+    "preToolUse": [
+      {
+        "type": "command",
+        "command": "fw hook pre-tool --harness copilot",
+        "bash": "fw hook pre-tool --harness copilot",
+        "powershell": "fw hook pre-tool --harness copilot",
+        "cwd": ".",
+        "timeoutSec": 10
+      }
+    ],
+    "postToolUse": [
+      {
+        "type": "command",
+        "command": "fw hook post-tool --harness copilot",
+        "bash": "fw hook post-tool --harness copilot",
+        "powershell": "fw hook post-tool --harness copilot",
+        "cwd": ".",
+        "timeoutSec": 15
+      }
+    ],
+    "preCompact": [
+      {
+        "type": "command",
+        "command": "fw hook pre-compact --harness copilot",
+        "bash": "fw hook pre-compact --harness copilot",
+        "powershell": "fw hook pre-compact --harness copilot",
+        "cwd": ".",
+        "timeoutSec": 20
+      }
+    ],
+    "subagentStart": [
+      {
+        "type": "command",
+        "command": "fw hook subagent-start --harness copilot",
+        "bash": "fw hook subagent-start --harness copilot",
+        "powershell": "fw hook subagent-start --harness copilot",
+        "cwd": ".",
+        "timeoutSec": 10
+      }
+    ],
+    "subagentStop": [
+      {
+        "type": "command",
+        "command": "fw hook subagent-stop --harness copilot",
+        "bash": "fw hook subagent-stop --harness copilot",
+        "powershell": "fw hook subagent-stop --harness copilot",
+        "cwd": ".",
+        "timeoutSec": 10
+      }
+    ],
+    "agentStop": [
+      {
+        "type": "command",
+        "command": "fw hook stop --harness copilot",
+        "bash": "fw hook stop --harness copilot",
+        "powershell": "fw hook stop --harness copilot",
+        "cwd": ".",
+        "timeoutSec": 20
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+skill: ba-elicit-needs
+prompts:
+  - "Turn these meeting notes into needs"
+  - "What do the stakeholders actually want from the dashboard?"
+  - "Extract needs from these support tickets"
+  - "List the open questions for the billing feature"
+  - "Interview summary attached, what are the requirements candidates?"

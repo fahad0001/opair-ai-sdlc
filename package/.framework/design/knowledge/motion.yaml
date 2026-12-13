@@ -1,0 +1,40 @@
+# Motion system: tokens and rules. Motion explains change; it never decorates by default.
+tokens:
+  duration: { instant: 80ms, quick: 150ms, base: 220ms, slow: 320ms, deliberate: 480ms }
+  easing:
+    standard: "cubic-bezier(0.2, 0, 0, 1)"
+    enter: "cubic-bezier(0, 0, 0.2, 1)"
+    exit: "cubic-bezier(0.4, 0, 1, 1)"
+    emphasised: "cubic-bezier(0.3, 0, 0, 1.3)"
+  spring:
+    snappy: { stiffness: 500, damping: 32, mass: 1 }
+    gentle: { stiffness: 180, damping: 26, mass: 1 }
+    bouncy: { stiffness: 300, damping: 14, mass: 1 }
+  stagger: { step: 30ms, max: 240ms }
+rules:
+  - Animate transform and opacity; avoid animating layout properties (width, height, top, left, margin).
+  - Exits are faster than entrances (about 70% of the enter duration).
+  - Small elements move fast (quick), large surfaces move slower (slow); nothing over 500ms for UI feedback.
+  - Every animation has a reduced-motion version (fade or none); never rely on motion to convey meaning.
+  - Use springs for direct manipulation (drag, toggle, press) and easing curves for system transitions.
+  - Stagger lists by a small step, capped, and only on first reveal, not on every re-render.
+  - Do not animate content that the user is trying to read or numbers they are trying to compare.
+  - Scroll-linked effects are optional enhancements; avoid parallax and large zooms (vestibular triggers).
+  - Loading motion appears only after 300ms to avoid flashes.
+libraries:
+  motion:
+    package: "motion (React: motion/react; vanilla: motion; Vue: motion-v)"
+    use:
+      - "motion.div with initial/animate/exit for state transitions"
+      - "AnimatePresence around elements that unmount, so exits can play"
+      - "layout and layoutId for shared-element and reorder transitions"
+      - "useScroll + useTransform for scroll-linked progress"
+      - "MotionConfig reducedMotion=\"user\" at the app root to honour the OS setting"
+      - "useReducedMotion() to swap to fades where needed"
+      - "animate() from 'motion' for imperative or non-React code"
+    docs: "motion.dev (llms.txt available for agents)"
+  css:
+    use:
+      - "transition with named properties and duration tokens"
+      - "@media (prefers-reduced-motion: reduce) { animation: none; transition: none }"
+      - "View Transitions API for page and state transitions where supported, with no-JS fallback"

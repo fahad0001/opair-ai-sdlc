@@ -1,0 +1,45 @@
+name: xp
+title: Extreme Programming
+board:
+  columns: [draft, specified, designed, built, verified, accepted]
+  wip: { built: 2 }
+cadence: { iteration: 1w, planning: iteration-start, retrospective: iteration-end }
+metrics: [velocity, defect-rate]
+estimation: { unit: ideal-days }
+roles: [customer, developer, coach]
+practices:
+  - Test first: red then green is the G3 proof.
+  - Pairing: the verifier agent is the second pair of eyes.
+  - Small releases; refactor continuously within the rules.
+adds:
+  types:
+    iteration:
+      prefix: ITR
+      dir: spec/iterations
+      title: Iteration (sprint, cycle)
+      lifecycle: iteration
+      fields:
+        start: { type: string }
+        end: { type: string }
+        capacity: { type: number }
+        goal: { type: string }
+      sections:
+        - { name: Goal, required: true }
+        - { name: Scope, hint: "The requirements (and slices) committed for this iteration" }
+        - { name: Review notes }
+        - { name: Retrospective }
+      links:
+        relates-to: {}
+  lifecycles:
+    iteration:
+      initial: planned
+      states: [planned, active, review, closed]
+      transitions:
+        - { from: planned, to: active, gate: iteration-start }
+        - { from: active, to: review }
+        - { from: review, to: closed }
+  gates:
+    iteration-start:
+      title: Iteration planned
+      checks:
+        - { kind: sections, require: [Goal, Scope] }

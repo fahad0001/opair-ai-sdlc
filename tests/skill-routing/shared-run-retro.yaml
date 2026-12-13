@@ -1,0 +1,7 @@
+skill: shared-run-retro
+prompts:
+  - "Run the retro for the last sprint"
+  - "Why do we keep failing G3?"
+  - "Turn this repeated mistake into a lesson"
+  - "Bundle our framework lessons for the maintainers"
+  - "Which checks failed most often this month?"

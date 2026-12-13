@@ -1,0 +1,14 @@
+# One story per slice (deliverable config: per: slice), with subtasks from a template.
+# Subtasks people add in Jira are kept; status follows the lifecycle via statusMap.
+target: jira.story
+issueType: Story
+fields:
+  summary: "render(story-summary.md)"
+  description: "render(story-description.md)"
+  labels: "join(requirement.id, ',')"
+  components: "slice"
+subtasks:
+  - { summary: "Write tagged tests for {{id}} ({{slice}})" }
+  - { summary: "Implement {{id}} in {{slice}}" }
+  - { summary: "Push, check the build digest and run fw check G3 {{id}}" }
+required: [summary, description]

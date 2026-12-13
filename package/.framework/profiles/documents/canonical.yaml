@@ -1,0 +1,442 @@
+# The v4 canonical memory model. Every document set (IEEE, FRS/SRS/SDD/STS, ISO 29148,
+# IEEE, ISO 29148, V-model, lean) is a projection of these types; document-set
+# profiles `extends: canonical` and only rename or add deliverables.
+#
+# A requirement keeps short facts in front-matter and long content under fixed
+# headings. Each criterion, flow and case has a stable sub-ID (REQ-CART-K7Q2.ERR2)
+# so a test, a target field or a tracker comment can point at exactly one.
+name: canonical
+title: Canonical model (feature, requirement, decision, design, test, prototype)
+
+relations:
+  refines:        { title: refines, inverse: refined-by }
+  derives-from:   { title: derives from, inverse: derived-into, description: "a requirement extracted from a prototype claim (PROTO-X.CLM2)" }
+  satisfies:      { title: satisfies, inverse: satisfied-by, description: "a design element satisfies a requirement or one of its criteria" }
+  verifies:       { title: verifies, inverse: verified-by, description: "a test case verifies a requirement or one criterion (REQ-X.AC2)" }
+  decided-by:     { title: decided by, inverse: decides }
+  affects:        { title: affects, inverse: affected-by }
+  constrains:     { title: constrains, inverse: constrained-by }
+  depends-on:     { title: depends on, inverse: blocks }
+  part-of:        { title: part of, inverse: contains }
+  supersedes:     { title: supersedes, inverse: superseded-by }
+  mitigates:      { title: mitigates, inverse: mitigated-by }
+  relates-to:     { title: relates to, inverse: relates-to }
+  documents:      { title: documents, inverse: documented-by }
+  learned-from:   { title: learned from, inverse: taught }
+
+types:
+  feature:
+    prefix: FEAT
+    dir: spec/features
+    title: Feature
+    lifecycle: feature
+    fields:
+      owner: { type: string, description: "accountable person" }
+      priority: { enum: [P0, P1, P2, P3], default: P2 }
+      stakeholders: { type: list }
+      kickoff: { type: string, description: "kickoff date" }
+      signoff: { type: string, description: "sign-off date" }
+      aliases: { type: object, description: "IDs in other tools, e.g. { tracker: ABC-12, docs: [0076-1] }" }
+    sections:
+      - { name: Objective, required: true, hint: "The outcome this feature delivers, for whom, and how success is measured" }
+      - { name: Scope, required: true, hint: "In scope: ... / Out of scope: ..." }
+      - { name: Stakeholders, hint: "Who asked, who decides, who is affected" }
+      - { name: Success measures }
+      - { name: Sign-off, hint: "Filled by the sign-off pack; who accepted the feature and when" }
+    links:
+      depends-on: { to: [feature] }
+      relates-to: {}
+
+  requirement:
+    prefix: REQ
+    dir: spec/requirements
+    title: Requirement
+    lifecycle: requirement
+    fields:
+      feature: { type: string, description: "the feature ID this requirement belongs to" }
+      owner: { type: object, description: "{ human: <name> } — a named person is required" }
+      priority: { enum: [P0, P1, P2, P3], default: P2 }
+      verification: { enum: [test, inspection, analysis, demonstration], default: test }
+      source: { type: string, description: "where the need came from" }
+      slices: { type: list, description: "the code repos (components) that implement it, e.g. [frontend, backend, e2e]" }
+      designImpact: { type: object, description: "{ required: true|false, reason, decisions: [...], elements: [...] }" }
+      level: { enum: [stakeholder, system, software, component], default: software }
+      category: { enum: [functional, performance, security, usability, reliability, compliance, interface, data, other], default: functional }
+      aliases: { type: object }
+    sections:
+      - { name: Statement, required: true, hint: "One requirement: [When <condition>,] the <system> shall <response>" }
+      - { name: Rationale, hint: "Why it is needed" }
+      - { name: Acceptance criteria, required: true, hint: "AC1: Given <context>, when <action>, then <outcome>" }
+      - { name: Non-acceptance criteria, hint: "NAC1: what must not happen" }
+      - { name: Happy flows, hint: "HF1: the main path, step by step" }
+      - { name: Unhappy flows, hint: "UF1: an alternative or failing path — or 'None: <reason>'" }
+      - { name: Error cases, hint: "ERR1: error and how the system responds — or 'None: <reason>'" }
+      - { name: Edge cases, hint: "EDGE1: boundary condition — or 'None: <reason>'" }
+      - { name: Constraints and non-functional needs }
+      - { name: Risks and open questions }
+    links:
+      refines: { to: [feature, requirement] }
+      derives-from: { to: [prototype, requirement] }
+      decided-by: { to: [decision] }
+      depends-on: { to: [requirement] }
+      constrains: {}
+      relates-to: {}
+
+  decision:
+    prefix: ADR
+    dir: spec/decisions
+    title: Decision record
+    lifecycle: decision
+    fields:
+      scope: { enum: [product, ux, process, architecture], default: product, description: "framework decisions live in the framework repo, never here" }
+      component: { type: string, description: "shared, or a component such as frontend, backend, computation, e2e" }
+      deciders: { type: list }
+      reversible: { enum: [easy, costly, no], default: costly }
+    sections:
+      - { name: Context, required: true, hint: "Forces at play; the problem that needs a decision" }
+      - { name: Options, required: true, hint: "At least two options with pros and cons" }
+      - { name: Decision, required: true, hint: "What was chosen, by whom" }
+      - { name: Consequences, hint: "What becomes easier or harder; follow-ups" }
+    links:
+      affects: {}
+      constrains: {}
+      supersedes: { to: [decision] }
+      relates-to: {}
+
+  design:
+    prefix: DES
+    dir: spec/design
+    title: Design element
+    lifecycle: design
+    fields:
+      component: { type: string }
+      viewpoint: { enum: [structure, behaviour, interface, data, deployment, ui], default: structure }
+    sections:
+      - { name: Description, required: true }
+      - { name: Interfaces, hint: "APIs, props, events, files it exposes or consumes" }
+      - { name: Diagrams, hint: "Mermaid or links to diagrams" }
+    links:
+      satisfies: { to: [requirement] }
+      decided-by: { to: [decision] }
+      depends-on: { to: [design] }
+      part-of: { to: [design] }
+
+  test:
+    prefix: TC
+    dir: spec/tests
+    title: Test case
+    lifecycle: test
+    fields:
+      level: { enum: [unit, integration, e2e, manual, performance, security, accessibility], default: integration }
+      slice: { type: string, description: "the code repo (component) that holds the automated test" }
+      automatedId: { type: string, description: "the automated test's name or path" }
+    sections:
+      - { name: Objective, required: true }
+      - { name: Preconditions }
+      - { name: Steps, required: true, hint: "Given / When / Then, or numbered steps" }
+      - { name: Expected results, required: true }
+      - { name: Test data }
+    links:
+      verifies: { to: [requirement] }
+      relates-to: {}
+
+  prototype:
+    prefix: PROTO
+    dir: spec/prototypes
+    title: Prototype
+    lifecycle: prototype
+    fields:
+      feature: { type: string }
+      targetRepo: { type: string, description: "the code repo it incubates into, usually frontend" }
+      revision: { type: number, default: 1 }
+      workspace: { type: string, description: "path under prototypes/" }
+    sections:
+      - { name: Screens, required: true }
+      - { name: States, hint: "loading, empty, error, success per screen" }
+      - { name: Interactions }
+      - { name: Claims, required: true, hint: "CLM1: behaviour the prototype shows. Each is extracted into a requirement or marked 'rejected: <reason>'" }
+      - { name: Conformance, hint: "Per component: keep, refactor or rewrite, with the reason; confirmed by the architect" }
+    links:
+      part-of: { to: [feature] }
+      relates-to: {}
+
+  finding:
+    prefix: VER
+    dir: spec/findings
+    title: Finding (from verification or review)
+    lifecycle: finding
+    fields:
+      severity: { enum: [blocking, major, minor, info], default: major }
+      cause: { enum: [spec-gap, design-conflict, code-defect, test-gap, environment, other], default: code-defect, description: "the conductor routes by cause" }
+      raisedBy: { type: string }
+    sections:
+      - { name: Finding, required: true }
+      - { name: Evidence, required: true, hint: "Command output, file:line, screenshot, digest" }
+      - { name: Proposed fix }
+    links:
+      affects: {}
+      relates-to: {}
+
+  knowledge:
+    prefix: KNW
+    dir: knowledge/{component}
+    title: Knowledge card
+    lifecycle: knowledge
+    fields:
+      component: { type: string, description: "empty for project-wide knowledge" }
+      kind: { enum: [context, convention, glossary, architecture, integration, quality, other], default: context }
+      owner: { type: string }
+      source: { type: string }
+      review: { type: string, description: "next review date" }
+    sections:
+      - { name: Summary, required: true }
+      - { name: Details }
+    links:
+      documents: {}
+      relates-to: {}
+
+  rule:
+    prefix: RULE
+    dir: knowledge/rules
+    title: Architecture or coding rule (checkable)
+    lifecycle: knowledge
+    fields:
+      check: { enum: [import-boundary, forbidden-import, naming, layer, pattern, manual], default: manual }
+      from: { type: string, description: "glob of files the rule applies to" }
+      forbid: { type: list, description: "import specifiers or regex patterns that are not allowed" }
+      severity: { enum: [error, warn], default: error }
+    sections:
+      - { name: Rule, required: true }
+      - { name: Why }
+    links:
+      decided-by: { to: [decision] }
+
+  learning:
+    prefix: LRN
+    dir: knowledge/learnings
+    title: Learning card
+    lifecycle: learning
+    fields:
+      scope: { enum: [product, framework], default: product, description: "framework learnings go upstream with fw upstream" }
+      diagnosis: { enum: [could-not-see, could-not-act, could-not-detect, spec-unclear, test-wrong, task-hard, other], default: other }
+      remedy: { enum: [preference, policy, gate-check, test, hook, skill, doc, tool, profile, none], default: doc }
+    sections:
+      - { name: What happened, required: true }
+      - { name: Why }
+      - { name: Remedy, required: true, hint: "The rule, test, hook, check or doc that makes this the last time" }
+    links:
+      learned-from: {}
+      relates-to: {}
+
+  risk:
+    prefix: RSK
+    dir: spec/risks
+    title: Risk
+    lifecycle: risk
+    fields:
+      likelihood: { enum: [rare, unlikely, possible, likely, almost-certain], default: possible }
+      impact: { enum: [negligible, minor, moderate, major, severe], default: moderate }
+    sections:
+      - { name: Description, required: true }
+      - { name: Mitigation }
+    links:
+      affects: {}
+
+lifecycles:
+  feature:
+    initial: draft
+    states: [draft, ready, in-delivery, signed-off, retired]
+    transitions:
+      - { from: draft, to: ready, gate: feature-ready }
+      - { from: ready, to: draft }
+      - { from: ready, to: in-delivery }
+      - { from: in-delivery, to: signed-off, gate: feature-signoff }
+      - { from: signed-off, to: in-delivery }
+      - { from: "*", to: retired }
+  requirement:
+    initial: draft
+    states: [draft, specified, designed, built, verified, accepted, retired]
+    transitions:
+      - { from: draft, to: specified, gate: G1 }
+      - { from: specified, to: designed, gate: G2 }
+      - { from: designed, to: built, gate: G3 }
+      - { from: built, to: verified, gate: G4 }
+      - { from: verified, to: accepted, gate: G5 }
+      # failure loops: the verifier's finding names its cause and the work goes back
+      - { from: [designed, built, verified], to: specified, note: "spec gap" }
+      - { from: [built, verified], to: designed, note: "design conflict" }
+      - { from: verified, to: built, note: "code defect" }
+      # change path: a change after acceptance reopens at draft with an impact list
+      - { from: [specified, designed, built, verified, accepted], to: draft, note: "change" }
+      - { from: "*", to: retired }
+  decision:
+    initial: proposed
+    states: [proposed, accepted, superseded, rejected]
+    transitions:
+      - { from: proposed, to: accepted, gate: decision-ready }
+      - { from: proposed, to: rejected }
+      - { from: accepted, to: superseded }
+  design:
+    initial: draft
+    states: [draft, approved, retired]
+    transitions:
+      - { from: draft, to: approved }
+      - { from: approved, to: draft }
+      - { from: "*", to: retired }
+  test:
+    initial: draft
+    states: [draft, ready, automated, passing, failing, retired]
+    transitions:
+      - { from: draft, to: ready }
+      - { from: ready, to: automated }
+      - { from: [ready, automated, failing], to: passing }
+      - { from: [automated, passing], to: failing }
+      - { from: "*", to: retired }
+  prototype:
+    initial: draft
+    states: [draft, ready, incubated, frozen, retired]
+    transitions:
+      - { from: draft, to: ready, gate: prototype-ready }
+      - { from: ready, to: draft }
+      - { from: ready, to: incubated }
+      - { from: incubated, to: frozen }
+      - { from: "*", to: retired }
+  finding:
+    initial: open
+    states: [open, resolved, rejected]
+    transitions:
+      - { from: open, to: resolved }
+      - { from: open, to: rejected }
+      - { from: [resolved, rejected], to: open }
+  knowledge:
+    initial: active
+    states: [active, stale, retired]
+    transitions:
+      - { from: active, to: stale }
+      - { from: stale, to: active }
+      - { from: "*", to: retired }
+  learning:
+    initial: candidate
+    states: [candidate, active, applied, retired]
+    transitions:
+      - { from: candidate, to: active }
+      - { from: active, to: applied }
+      - { from: "*", to: retired }
+  risk:
+    initial: open
+    states: [open, mitigated, accepted, closed]
+    transitions:
+      - { from: open, to: mitigated }
+      - { from: open, to: accepted }
+      - { from: [mitigated, accepted], to: closed }
+      - { from: closed, to: open }
+
+# Gates. Every check can be overridden with a recorded reason, risk, expiry and
+# the failing output as evidence (fw override). Unattended runs never override.
+gates:
+  feature-ready:
+    title: Feature ready
+    approve: owner
+    checks:
+      - { kind: sections }
+      - { kind: fields, require: [owner] }
+      - { kind: no-placeholders }
+  feature-signoff:
+    title: Feature signed off
+    approve: owner
+    checks:
+      - { kind: children, rel: refines, inverse: refines, states: [accepted, retired] }
+      - { kind: evidence, type: signoff-pack, result: pass }
+  G1:
+    title: G1 Specified
+    approve: owner
+    checks:
+      - { kind: sections }
+      - { kind: fields, require: [owner, priority, verification] }
+      - { kind: lint, rule: given-when-then, section: Acceptance criteria }
+      - { kind: flows }
+      - { kind: lint, rule: ambiguity, severity: warn }
+      - { kind: no-placeholders }
+      - { kind: claims-resolved }
+      - { kind: projection, severity: error }
+  G2:
+    title: G2 Designed
+    approve: architect
+    checks:
+      - { kind: design-impact }
+      - { kind: subitems, section: Acceptance criteria, prefix: AC, rel: verifies, requireAny: true, wholeCounts: false, title: "a test case for every criterion" }
+      - { kind: subitems, section: Error cases, prefix: ERR, rel: verifies, wholeCounts: false, title: "a test case for every error case" }
+  G3:
+    title: G3 Built
+    checks:
+      - { kind: slices-evidence, type: build, result: pass, title: "CI build passes for the pushed commit, per slice" }
+      - { kind: slices-evidence, type: static, result: pass, title: "no type-check, lint or format issues, per slice" }
+      - { kind: criteria-tagged, title: "every criterion and error case has a tagged test" }
+      - { kind: evidence, type: red-green, result: pass, title: "new tests fail on the base commit and pass on the head" }
+      - { kind: evidence, type: architecture-rules, result: pass, severity: warn }
+  G4:
+    title: G4 Verified
+    approve: owner
+    checks:
+      - { kind: slices-evidence, type: tests, result: pass, title: "all tagged tests pass in CI, per slice" }
+      - { kind: slices-evidence, type: quality-gate, result: pass, metric: coverage, min: gates.coverageMin, title: "quality gate passed, coverage at or above the floor" }
+      - { kind: mutation }
+      - { kind: evidence, type: e2e-smoke, result: pass, title: "smoke test on the running app" }
+      - { kind: findings }
+      - { kind: attest, role: verifier, topic: verdict, title: "independent verifier verdict" }
+  G5:
+    title: G5 Accepted
+    approve: owner
+    checks:
+      - { kind: evidence, type: signoff-pack, result: pass }
+      - { kind: published }
+      - { kind: external-approval, severity: warn }
+      - { kind: findings }
+      - { kind: overrides-valid }
+  decision-ready:
+    title: Decision ready
+    approve: architect
+    checks:
+      - { kind: sections }
+      - { kind: no-placeholders }
+  prototype-ready:
+    title: Prototype ready (advisory except the build)
+    checks:
+      - { kind: evidence, type: build, result: pass }
+      - { kind: sections }
+      - { kind: evidence, type: accessibility, result: pass, severity: warn }
+      - { kind: evidence, type: design-tokens, result: pass, severity: warn }
+      - { kind: evidence, type: api-contract, result: pass, severity: warn }
+      - { kind: design, severity: warn }
+
+traceability:
+  rules:
+    - { name: Requirements belong to a feature, from: requirement, rel: refines, to: [feature], min: 1 }
+    - { name: Requirements are verified, from: requirement, rel: verifies, direction: in, to: [test], min: 1, states: [designed, built, verified, accepted] }
+    - { name: Design elements satisfy a requirement, from: design, rel: satisfies, to: [requirement], min: 1 }
+    - { name: Tests verify something, from: test, rel: verifies, to: [requirement], min: 1 }
+
+deliverables:
+  - name: requirements
+    title: Requirements specification
+    target: requirements
+    sections:
+      - { title: Introduction, text: "Purpose, scope and definitions for {{project.name}}." }
+      - { title: Features, items: { type: feature, fields: [priority, owner, state], include: [Objective, Scope] } }
+      - { title: Requirements, items: { type: requirement, groupBy: feature, fields: [priority, verification, state], include: [Statement, Rationale, Acceptance criteria, Non-acceptance criteria, Unhappy flows, Error cases, Edge cases, Constraints and non-functional needs] } }
+  - name: design
+    title: Design specification
+    target: design
+    sections:
+      - { title: Design decisions, items: { type: decision, state: [accepted], groupBy: component, include: [Context, Decision, Consequences] } }
+      - { title: Design elements, items: { type: design, groupBy: component, include: [Description, Interfaces, Diagrams] } }
+  - name: tests
+    title: Test specification
+    target: tests
+    sections:
+      - { title: Test cases, items: { type: test, groupBy: level, fields: [slice, automatedId, state], include: [Objective, Preconditions, Steps, Expected results] } }
+      - { title: Requirements coverage, matrix: { rows: requirement, cols: test, rel: verifies } }
+  - name: decisions
+    title: Decision log
+    sections:
+      - { title: Decisions, items: { type: decision, fields: [scope, component, state], include: [Context, Options, Decision, Consequences] } }

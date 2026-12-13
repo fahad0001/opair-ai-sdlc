@@ -1,0 +1,38 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ai-sdlc",
+  "version": "4.0.0",
+  "description": "AI SDLC Framework v4: agents, skills, hooks, gates and one shared project memory for spec-driven delivery with AI coding agents. Any document set, methodology, team shape and repository topology; tools and guardrails are pluggable.",
+  "author": {
+    "name": "Hafiz Fahad Siddique"
+  },
+  "homepage": "https://github.com/fahad0001/opair-ai-sdlc",
+  "repository": "https://github.com/fahad0001/opair-ai-sdlc",
+  "license": "MIT",
+  "keywords": [
+    "sdlc",
+    "requirements",
+    "traceability",
+    "memory",
+    "agents",
+    "skills",
+    "hooks",
+    "gates",
+    "guardrails",
+    "spec-driven"
+  ],
+  "extensions": {
+    "com.openai": {
+      "hooks": "./com.openai/hooks/hooks.json",
+      "onboardingSkill": "shared-onboard",
+      "interface": {
+        "displayName": "AI SDLC Framework",
+        "shortDescription": "Agents, skills, gates and shared memory for spec-driven delivery",
+        "category": "Developer Tools",
+        "defaultPrompt": [
+          "Run fw status and tell me what to work on next"
+        ]
+      }
+    }
+  }
+}

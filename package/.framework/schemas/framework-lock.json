@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fw/framework-lock.json",
+  "title": ".framework/framework.lock",
+  "type": "object",
+  "required": [
+    "version",
+    "files"
+  ],
+  "properties": {
+    "framework": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "schema": {
+      "type": "integer"
+    },
+    "installedAt": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "harnesses": {
+      "type": "array"
+    },
+    "files": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "description": "sha256 of the installed file"
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+# Default mapping: decisions and design elements → Polarion design work items.
+# The deliverable sets the types; `when: designImpact` skips requirements that
+# record no design impact.
+target: polarion.design
+workItemType: designItem
+fields:
+  title: "item.title"
+  description: "render(design-description.md)"
+required: [title, description]

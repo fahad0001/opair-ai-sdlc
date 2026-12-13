@@ -1,0 +1,4 @@
+memory/spec/**/*.md merge=fw
+memory/knowledge/**/*.md merge=fw
+memory/ledger/**/*.jsonl merge=union
+.framework/** linguist-vendored

@@ -1,0 +1,9 @@
+version: 1
+steps:
+  - { step: import, command: "fw consolidate import <dir> --as <label> --importer canonical|frontmatter|csv|<custom>" }
+  - { step: find-base, command: "fw consolidate find-base --source <copy> --repo <original> --path <memory folder>", when: "two copies share no commit" }
+  - { step: match, command: "fw consolidate match A B", rule: "document IDs and tracker keys, then original IDs, then title and criteria similarity; low confidence to review" }
+  - { step: merge, command: "fw consolidate merge A B --base BASE", rule: "one-sided changes taken; both-sided conflicts; one requirement per component pair becomes one with slices" }
+  - { step: review, command: "fw consolidate report; fw consolidate resolve <key> --take a|b|base", rule: "resolutions kept in memory/consolidation/resolutions.json" }
+  - { step: re-sync, rule: "re-run until cut-over; each run imports only later changes, resolved conflicts stay resolved" }
+  - { step: apply, command: "fw consolidate apply --yes", rule: "writes items and memory/aliases.csv; a dry run until then" }

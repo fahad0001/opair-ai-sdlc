@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fw/repo-link.json",
+  "title": ".fw/repo.json in a code repo",
+  "type": "object",
+  "required": [
+    "component",
+    "specRepo"
+  ],
+  "properties": {
+    "project": {
+      "type": "string"
+    },
+    "component": {
+      "type": "string"
+    },
+    "specRepo": {
+      "type": "string",
+      "description": "relative path to the hub"
+    },
+    "commands": {
+      "type": "object",
+      "properties": {
+        "test": {
+          "type": "string"
+        },
+        "lint": {
+          "type": "string"
+        },
+        "typecheck": {
+          "type": "string"
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "description": "per-repo keys for evidence sources, e.g. bambooPlan, sonarProject, githubRepo, gitlabProject, jenkinsJob, azurePipeline"
+    }
+  }
+}

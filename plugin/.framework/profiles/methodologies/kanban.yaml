@@ -1,0 +1,12 @@
+name: kanban
+title: Kanban (continuous flow)
+board:
+  columns: [draft, specified, designed, built, verified, accepted]
+  wip: { designed: 4, built: 3 }
+metrics: [lead-time, cycle-time, throughput, wip-age, flow-efficiency]
+cadence: { replenishment: weekly, review: monthly }
+roles: [owner, developer]
+practices:
+  - Pull work when a column has room; WIP limits warn when exceeded.
+  - Requirements move by gates; the board is a view of lifecycle states.
+  - Classes of service via priority P0..P3.

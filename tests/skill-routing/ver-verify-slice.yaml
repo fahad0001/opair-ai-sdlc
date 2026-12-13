@@ -1,0 +1,7 @@
+skill: ver-verify-slice
+prompts:
+  - "Verify REQ-SHOP-PN6T"
+  - "Independently check the frontend slice"
+  - "Is this requirement really done?"
+  - "Review the evidence for G4"
+  - "Give your verdict on the checkout requirement"

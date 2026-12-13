@@ -1,0 +1,22 @@
+# Requirement levels: stakeholder (StRS), system (SyRS), software (SRS), set by
+# the requirement's `level` field; lower levels refine higher ones.
+name: iso-29148
+title: ISO/IEC/IEEE 29148 (StRS, SyRS, SRS)
+extends: canonical
+traceability:
+  rules:
+    - { name: System requirements refine stakeholder requirements, from: requirement, rel: refines, to: [requirement, feature], min: 1 }
+deliverables:
+  - name: StRS
+    title: Stakeholder Requirements Specification
+    sections:
+      - { title: Business purpose and scope, items: { type: feature, include: [Objective, Scope, Stakeholders] } }
+      - { title: Stakeholder requirements, items: { type: requirement, groupBy: level, fields: [priority, source, state], include: [Statement, Rationale] } }
+  - name: SyRS
+    title: System Requirements Specification
+    sections:
+      - { title: System requirements, items: { type: requirement, groupBy: category, fields: [level, priority, verification], include: [Statement, Acceptance criteria, Constraints and non-functional needs] } }
+  - name: SRS
+    title: Software Requirements Specification
+    sections:
+      - { title: Software requirements, items: { type: requirement, groupBy: category, fields: [level, priority, verification, state], include: [Statement, Acceptance criteria, Error cases, Edge cases] } }

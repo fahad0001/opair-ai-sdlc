@@ -1,0 +1,7 @@
+skill: ux-build-prototype
+prompts:
+  - "Build the cart page prototype"
+  - "Revise the prototype after feedback"
+  - "Start a prototype for the export dialog"
+  - "Set up the prototype workspace"
+  - "Make the prototype use our design tokens"

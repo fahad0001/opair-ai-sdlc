@@ -1,0 +1,14 @@
+# Guarded: sensible protection for most teams. Use with `extends: guarded` in project/policy.yaml.
+policy: 1
+mode: guarded
+shell:
+  deny: ["/rm\\s+-rf\\s+(\\/|~|\\$HOME)(\\s|$)/", "git push --force*", "git push -f*", "*--no-verify*", "/curl[^|]*\\|\\s*(ba)?sh/"]
+  ask: ["git push*", "npm publish*", "pnpm publish*", "docker push*", "terraform apply*", "kubectl apply*", "kubectl delete*"]
+paths:
+  deny: ["**/*.pem", "**/*.key", "**/id_rsa*", "secrets/**"]
+  readDeny: ["**/*.pem", "**/*.key"]
+roles:
+  unknown: { tools: { deny: [write] } }     # v4: a session no framework agent registered gets the narrowest scope
+overrides: { allowed: true, requireEvidence: true, expiresDays: 30 }
+approvals: { separationOfDuties: true }
+data: { blockSecretsInMemory: true }

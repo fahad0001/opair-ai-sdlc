@@ -1,0 +1,7 @@
+skill: dev-incubate-prototype
+prompts:
+  - "Incubate PROTO-SHOP-2KDM into the frontend"
+  - "Move the prototype components into the product"
+  - "Create the incubation branch"
+  - "What happens after incubation?"
+  - "Bring the kept prototype parts into the code repo"

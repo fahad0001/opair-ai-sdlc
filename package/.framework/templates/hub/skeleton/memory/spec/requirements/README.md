@@ -1,0 +1,1 @@
+Requirements (`REQ-`): statement, rationale, acceptance and non-acceptance criteria, happy and unhappy flows, error and edge cases, constraints, risks; slices (the code repos that implement it). Template: `.framework/templates/nodes/requirement.md`.

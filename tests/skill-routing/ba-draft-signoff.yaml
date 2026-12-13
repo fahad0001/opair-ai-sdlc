@@ -1,0 +1,7 @@
+skill: ba-draft-signoff
+prompts:
+  - "Prepare the sign-off for the checkout feature"
+  - "Generate the acceptance pack for REQ-SHOP-PN6T"
+  - "Is the feature ready to be signed off?"
+  - "Draft the sign-off section"
+  - "What still blocks acceptance?"

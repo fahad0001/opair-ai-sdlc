@@ -1,0 +1,8 @@
+# Default mapping: test cases → Polarion test case work items.
+target: polarion.test-case
+workItemType: testCase
+fields:
+  title: "test.title"
+  description: "render(test-description.md)"
+  testLevel: "test.level"
+required: [title, description]

@@ -1,0 +1,7 @@
+skill: arch-configure-rules
+prompts:
+  - "Make the layering rule checkable"
+  - "Forbid importing the data layer from UI code"
+  - "Add a naming rule for test files"
+  - "Which architecture rules do we have?"
+  - "Turn this decision into an enforceable rule"

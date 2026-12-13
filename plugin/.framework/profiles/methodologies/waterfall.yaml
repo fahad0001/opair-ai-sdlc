@@ -1,0 +1,11 @@
+name: waterfall
+title: Waterfall / phase-gated
+board:
+  columns: [draft, specified, designed, built, verified, accepted]
+  wip: {}
+cadence: { phases: [requirements, design, implementation, verification, acceptance] }
+metrics: [phase-exit-on-time, requirements-volatility, defects-by-phase]
+roles: [owner, architect, developer, tester]
+practices:
+  - A phase ends when every in-scope requirement passed its gate (baseline at each phase end).
+  - Change after a baseline goes through a change proposal and impact list.
