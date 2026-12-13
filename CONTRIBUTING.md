@@ -50,3 +50,11 @@ One topic per pull request, a short description of the problem and the change, a
 ## Code of conduct
 
 Participation is governed by [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+
+## Releasing
+
+Maintainers publish @opair/ai-sdlc from GitHub Actions with npm trusted publishing, so no npm token is stored anywhere.
+
+1. Once per package: on npmjs.com, open the package's Settings, find Trusted Publisher, choose GitHub Actions and enter the repository owner, the repository name and the workflow filename `release.yml`. Allow `npm publish`. A new trusted publisher must publish once within two days or it expires.
+2. Set `version` in `package.json`, add the release to `CHANGELOG.md`, and merge to `master` with CI green.
+3. Tag the merge commit and push the tag: `git tag v<version>` and `git push origin v<version>`. The release workflow checks that the tag matches `package.json`, rebuilds, runs the checks and tests, and publishes with provenance.
