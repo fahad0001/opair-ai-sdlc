@@ -80,7 +80,7 @@ test('init lays down the owned memory skeleton and a workspace file', () => {
 
 test('git merge driver merges concurrent field edits on two branches', () => {
   const dir = tmpProject({}, { git: true });
-  spawnSync('git', ['config', 'merge.fw.driver', `node ${path.join(FRAMEWORK, 'fw.mjs')} merge-driver %O %A %B %P`], { cwd: dir });
+  spawnSync('git', ['config', 'merge.fw.driver', `node "${path.join(FRAMEWORK, 'fw.mjs').split(path.sep).join('/')}" merge-driver %O %A %B %P`], { cwd: dir });
   fs.writeFileSync(path.join(dir, '.gitattributes'), 'memory/spec/**/*.md merge=fw\nmemory/ledger/**/*.jsonl merge=union\n.fw-cache/** -diff\n');
   fs.writeFileSync(path.join(dir, '.gitignore'), '.fw-cache/\n');
   const r = cli(dir, ['propose', 'new:feature', '--title', 'F', '--set', 'owner=a', '--section', 'Objective=o', '--section', 'Scope=s', '--json']).json();
@@ -127,16 +127,23 @@ test('dashboard serves the v4 views live and exports a snapshot', async () => {
   const html = await (await fetch(s.url)).text();
   assert.match(html, /Traceability flow/);
   const rd = (await fetch(new URL('api/events', s.url))).body.getReader();
-  let got = new TextDecoder().decode((await rd.read()).value);
-  cli(dir, ['propose', 'new:feature', '--title', 'Live', '--set', 'owner=a', '--section', 'Objective=o', '--section', 'Scope=s']);
-  const t0 = Date.now();
-  while (Date.now() - t0 < 9000 && !/"type":"changed"/.test(got)) {
-    const r = await Promise.race([rd.read(), new Promise((res) => setTimeout(() => res({}), 1000))]);
-    if (r.value) got += new TextDecoder().decode(r.value);
+  const live = /"type":"changed","areas":\[[^\]]*"memory"/;
+  let got = '';
+  try {
+    got = new TextDecoder().decode((await rd.read()).value);
+    cli(dir, ['propose', 'new:feature', '--title', 'Live', '--set', 'owner=a', '--section', 'Objective=o', '--section', 'Scope=s']);
+    // Lock files and the memory file can arrive as separate change events (they
+    // do on Windows), so read until the memory change or the time runs out.
+    const t0 = Date.now();
+    while (Date.now() - t0 < 15000 && !live.test(got)) {
+      const r = await Promise.race([rd.read(), new Promise((res) => setTimeout(() => res({}), 1000))]);
+      if (r.value) got += new TextDecoder().decode(r.value);
+    }
+  } finally {
+    rd.cancel().catch(() => {});
+    s.close();
   }
-  assert.match(got, /"type":"changed","areas":\[[^\]]*"memory"/, 'a memory edit reaches open dashboards as a live event');
-  rd.cancel().catch(() => {});
-  s.close();
+  assert.match(got, live, 'a memory edit reaches open dashboards as a live event');
   const out = await exportDashboard({ cwd: dir, file: path.join(dir, 'd.html') });
   assert.ok(fs.readFileSync(out.file, 'utf8').includes('FW_SNAPSHOT'));
 });
@@ -174,7 +181,7 @@ test('init with outside tools writes connectors, evidence sources and deliverabl
 test('merge driver: an ID clash keeps ours and renumbers theirs into a new file', () => {
   const dir = tmpProject({}, { git: true });
   const g = (a) => spawnSync('git', a, { cwd: dir, encoding: 'utf8' });
-  g(['config', 'merge.fw.driver', `node ${path.join(FRAMEWORK, 'fw.mjs')} merge-driver %O %A %B %P`]);
+  g(['config', 'merge.fw.driver', `node "${path.join(FRAMEWORK, 'fw.mjs').split(path.sep).join('/')}" merge-driver %O %A %B %P`]);
   fs.writeFileSync(path.join(dir, '.gitattributes'), 'memory/spec/**/*.md merge=fw\nmemory/ledger/**/*.jsonl merge=union\n');
   fs.writeFileSync(path.join(dir, '.gitignore'), '.fw-cache/\n');
   g(['add', '-A']);

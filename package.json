@@ -67,7 +67,7 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node --test tests/*.test.mjs",
+    "test": "node --test --test-force-exit --test-timeout=600000 tests/*.test.mjs",
     "check": "node scripts/check-package.mjs",
     "docs": "node scripts/gen-docs.mjs",
     "example": "node scripts/make-example.mjs"
