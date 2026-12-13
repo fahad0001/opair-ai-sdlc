@@ -52,7 +52,7 @@ export class Index {
   refresh({ force = false } = {}) {
     let cache = {};
     if (this.graph) {
-      if (force) this.graph.reset();
+      if (force) this.graph.reset(true);
       cache = this.graph.loadFiles();
     } else if (!force && this.cacheFile) {
       try {

@@ -110,7 +110,12 @@ test('concurrent creates in several processes produce unique ids', async () => {
     import { openProject } from ${JSON.stringify(new URL('../package/.framework/lib/project.mjs', import.meta.url).href)};
     const p = openProject({ cwd: ${JSON.stringify(dir)}, harness: 'worker' });
     for (let i = 0; i < 15; i++) await p.store.create({ type: 'feature', title: 'n' + i });`;
-  await Promise.all(Array.from({ length: 4 }, () => new Promise((res, rej) => { const c = spawn(process.execPath, ['--input-type=module', '-e', worker], { env: process.env }); c.on('close', (code) => (code ? rej(new Error('worker failed')) : res())); })));
+  await Promise.all(Array.from({ length: 4 }, () => new Promise((res, rej) => {
+    const c = spawn(process.execPath, ['--input-type=module', '-e', worker], { env: process.env, stdio: ['ignore', 'ignore', 'pipe'] });
+    let err = '';
+    c.stderr.on('data', (d) => (err += d));
+    c.on('close', (code) => (code ? rej(new Error(`worker failed (exit ${code}):\n${err}`)) : res()));
+  })));
   const p = open(dir);
   const all = p.index.refresh().query({ type: 'feature' });
   assert.equal(all.length, 60);

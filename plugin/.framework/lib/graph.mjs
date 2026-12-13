@@ -53,7 +53,11 @@ export class SqliteGraph {
     ensureDir(path.dirname(file));
     this.file = file;
     this.db = new s.DatabaseSync(file);
-    this.db.exec('PRAGMA journal_mode=WAL; PRAGMA synchronous=NORMAL; PRAGMA busy_timeout=5000;');
+    // The busy timeout first: switching to WAL takes a lock, and several
+    // processes may open a new index at the same moment.
+    this.db.exec('PRAGMA busy_timeout=5000;');
+    this.db.exec('PRAGMA journal_mode=WAL;');
+    this.db.exec('PRAGMA synchronous=NORMAL;');
     const v = this.tryGet("SELECT value FROM meta WHERE key='schema'");
     if (!v || v.value !== SCHEMA_VERSION) this.reset();
   }
@@ -66,7 +70,30 @@ export class SqliteGraph {
     }
   }
 
-  reset() {
+  // Creates the tables (force: also when they are current). Runs in one write
+  // transaction and checks again inside it, so two processes creating a new
+  // index never drop each other's tables.
+  reset(force = false) {
+    this.db.exec('BEGIN IMMEDIATE');
+    try {
+      const v = this.tryGet("SELECT value FROM meta WHERE key='schema'");
+      if (!force && v && v.value === SCHEMA_VERSION) {
+        this.db.exec('COMMIT');
+        return;
+      }
+      this.createTables();
+      this.db.exec('COMMIT');
+    } catch (e) {
+      try {
+        this.db.exec('ROLLBACK');
+      } catch {
+        /* nothing to roll back */
+      }
+      throw e;
+    }
+  }
+
+  createTables() {
     this.db.exec(`
       DROP TABLE IF EXISTS files; DROP TABLE IF EXISTS nodes; DROP TABLE IF EXISTS edges;
       DROP TABLE IF EXISTS fts; DROP TABLE IF EXISTS vectors; DROP TABLE IF EXISTS codelinks; DROP TABLE IF EXISTS meta;
@@ -101,7 +128,7 @@ export class SqliteGraph {
     const upd = Object.entries(next).filter(([k, v]) => !prev[k] || prev[k].mtimeMs !== v.mtimeMs || prev[k].size !== v.size || prev[k].r?.hash !== v.r?.hash);
     if (!del.length && !upd.length) return { changed: 0 };
     const db = this.db;
-    db.exec('BEGIN');
+    db.exec('BEGIN IMMEDIATE'); // take the write lock now, so the busy timeout applies
     try {
       const dFile = db.prepare('DELETE FROM files WHERE path=?');
       const dNode = db.prepare('DELETE FROM nodes WHERE id=?');
@@ -187,7 +214,7 @@ export class SqliteGraph {
 
   setCodeLinks(rows) {
     const db = this.db;
-    db.exec('BEGIN');
+    db.exec('BEGIN IMMEDIATE'); // take the write lock now, so the busy timeout applies
     try {
       db.exec('DELETE FROM codelinks');
       const i = db.prepare('INSERT INTO codelinks(repo,file,line,tag,id) VALUES(?,?,?,?,?)');

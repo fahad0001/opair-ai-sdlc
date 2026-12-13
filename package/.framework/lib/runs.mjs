@@ -28,20 +28,48 @@ const FORMATIONS = {
 const LEVEL_MAX_FORMATION = { A0: 'solo', A1: 'pair', A2: 'squad', A3: 'swarm' };
 const FORMATION_ORDER = ['solo', 'pair', 'squad', 'swarm'];
 
+// The per-user key that signs receipts. Created once, atomically: the key is
+// written to a temporary file and linked into place, so a process that starts
+// at the same moment reads either nothing or the whole key, never a part of it.
 function receiptKey() {
   const dir = process.env.FW_KEY_HOME || path.join(os.homedir(), '.config', 'fw');
   const f = path.join(dir, 'receipt.key');
-  try {
-    return fs.readFileSync(f, 'utf8').trim();
-  } catch {
-    ensureDir(dir);
-    const k = crypto.randomBytes(32).toString('hex');
+  const read = () => {
     try {
-      fs.writeFileSync(f, k, { mode: 0o600, flag: 'wx' });
-    } catch {
-      return fs.readFileSync(f, 'utf8').trim();
+      return readText(f).trim() || null;
+    } catch (e) {
+      if (e.code === 'ENOENT') return null;
+      throw e;
     }
+  };
+  const have = read();
+  if (have) return have;
+  ensureDir(dir);
+  const k = crypto.randomBytes(32).toString('hex');
+  const tmp = `${f}.${process.pid}.${randomToken(4)}`;
+  fs.writeFileSync(tmp, k, { mode: 0o600 });
+  try {
+    fs.linkSync(tmp, f);
     return k;
+  } catch (e) {
+    if (e.code !== 'EEXIST') {
+      // No hard links on this file system: fall back to an exclusive create.
+      try {
+        fs.writeFileSync(f, k, { mode: 0o600, flag: 'wx' });
+        return k;
+      } catch {
+        /* someone else created it */
+      }
+    }
+    for (let i = 0; i < 100; i++) {
+      const other = read();
+      if (other) return other;
+      const until = Date.now() + 10;
+      while (Date.now() < until) { /* wait for the other process to finish writing */ }
+    }
+    throw new FwError('E_KEY', `${f} exists but is empty; delete it and run the command again`);
+  } finally {
+    fs.rmSync(tmp, { force: true });
   }
 }
 
