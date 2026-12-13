@@ -61,6 +61,12 @@ test('install for each harness: managed files, lock, skill folders, git hooks; d
   }
   const dir = fs.mkdtempSync(path.join(base, 'up-'));
   cli(dir, ['init', '--yes', '--key', 'UP', '--name', 'Up', '--launcher', 'false']);
+  // Pin the installed version to one that has no release tag, so the plan takes
+  // the no-tag path even when this checkout carries the tag of the version under
+  // test (the release workflow runs on the v<version> tag). The tagged path, a
+  // three-way merge, is covered by the upgrade test further down.
+  const lockFile = path.join(dir, '.framework', 'framework.lock');
+  fs.writeFileSync(lockFile, JSON.stringify({ ...JSON.parse(fs.readFileSync(lockFile, 'utf8')), version: '0.0.0-untagged' }, null, 2));
   const lib = path.join(dir, '.framework', 'lib', 'util.mjs');
   fs.appendFileSync(lib, '\n// local patch\n');
   const doc = cli(dir, ['doctor', '--json']).json();
