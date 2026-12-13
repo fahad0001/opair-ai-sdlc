@@ -131,7 +131,8 @@ test('dashboard serves the v4 views live and exports a snapshot', async () => {
   let got = '';
   try {
     got = new TextDecoder().decode((await rd.read()).value);
-    cli(dir, ['propose', 'new:feature', '--title', 'Live', '--set', 'owner=a', '--section', 'Objective=o', '--section', 'Scope=s']);
+    const made = cli(dir, ['propose', 'new:feature', '--title', 'Live', '--set', 'owner=a', '--section', 'Objective=o', '--section', 'Scope=s']);
+    assert.equal(made.code, 0, `propose while the dashboard runs: ${made.err || made.out}`);
     // Lock files and the memory file can arrive as separate change events (they
     // do on Windows), so read until the memory change or the time runs out.
     const t0 = Date.now();
